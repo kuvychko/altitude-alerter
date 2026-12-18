@@ -73,10 +73,14 @@ static class Fit
         ], []);
 
         // Piezo: board hanging under the transducer, transducer touching the top wall (box approximation).
-        double pcbTopY = L.InHalfH - pz.TransH, boardL = pz.CenterX - pz.HoleX;
+        double pcbTopY = L.InHalfH - pz.TransH, boardL = pz.CenterX - pz.HoleX, h = pz.HoleD / 2;
         yield return ("piezo",
         [
-            new(boardL, pcbTopY - pz.PcbT, pz.CenterZ - pz.PcbD / 2, boardL + pz.PcbW, pcbTopY, pz.CenterZ + pz.PcbD / 2),
+            // PCB split round a square opening at the centre hole, where the boss spigot sits.
+            new(boardL, pcbTopY - pz.PcbT, pz.CenterZ - pz.PcbD / 2, pz.CenterX - h, pcbTopY, pz.CenterZ + pz.PcbD / 2),
+            new(pz.CenterX + h, pcbTopY - pz.PcbT, pz.CenterZ - pz.PcbD / 2, boardL + pz.PcbW, pcbTopY, pz.CenterZ + pz.PcbD / 2),
+            new(pz.CenterX - h, pcbTopY - pz.PcbT, pz.CenterZ - pz.PcbD / 2, pz.CenterX + h, pcbTopY, pz.CenterZ - h),
+            new(pz.CenterX - h, pcbTopY - pz.PcbT, pz.CenterZ + h, pz.CenterX + h, pcbTopY, pz.CenterZ + pz.PcbD / 2),
             new(L.TransducerX - pz.TransD / 2, pcbTopY, pz.CenterZ - pz.TransD / 2, L.TransducerX + pz.TransD / 2, L.InHalfH, pz.CenterZ + pz.TransD / 2),
         ], []);
 

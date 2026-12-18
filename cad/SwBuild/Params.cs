@@ -38,8 +38,8 @@ public sealed record Rp2040P(
     double BootHoleD, double BootTubeOd, double BootTubeGap, double FingerW, double FingerT, double GrooveDepth);
 
 public sealed record PiezoP(
-    double PcbW, double PcbD, double PcbT, double HoleX, double TransD, double TransH, double TransFromEdge,
-    double CenterX, double CenterZ, double BossD, int GrilleSlots, double GrilleSlotW, double GrilleSlotL, double GrillePitch);
+    double PcbW, double PcbD, double PcbT, double HoleX, double HoleD, double TransD, double TransH, double TransFromEdge,
+    double CenterX, double CenterZ, double BossD, double SpigotD, double SpigotH, int GrilleSlots, double GrilleSlotW, double GrilleSlotL, double GrillePitch);
 
 public sealed record BoardP(double W, double H, double T, double HoleInset, double ConnectorH = 0);
 

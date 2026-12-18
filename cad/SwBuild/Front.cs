@@ -77,6 +77,9 @@ static class Front
                               (pz.CenterX, topIn, pz.CenterZ - br * Math.Sqrt(2)));
                 });
                 Sw.Extrude(doc, bossLen);
+                // Centring spigot for the board's oversized hole (shorter than the PCB, so the screw clamps).
+                Sw.SketchOn(app, doc, Sw.NY, -(topIn - bossLen), s => s.Circle(pz.CenterX, topIn - bossLen, pz.CenterZ, pz.SpigotD));
+                Sw.Extrude(doc, pz.SpigotH);
                 Sw.Log("piezo boss");
 
                 // ---- Cuts ----
@@ -113,8 +116,8 @@ static class Front
                 });
                 Sw.Cut(doc, p.Inserts.M3.Length + 1);
 
-                // M2 insert hole in the piezo boss.
-                double bossEnd = topIn - bossLen;
+                // M2 insert hole in the piezo boss, from the spigot tip.
+                double bossEnd = topIn - bossLen - pz.SpigotH;
                 Sw.SketchOn(app, doc, Sw.NY, -bossEnd, s => s.Circle(pz.CenterX, bossEnd, pz.CenterZ, p.Inserts.M2.Hole));
                 Sw.Cut(doc, p.Inserts.M2.Length + 1);
                 Sw.Log("insert holes");

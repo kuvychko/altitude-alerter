@@ -79,12 +79,12 @@
   },
 
   "piezo": {
-    "_comment": "Transducer up against a grille in the top wall; board hangs on an M2 insert boss through its centre hole.",
+    "_comment": "Transducer up against a grille in the top wall. The board's 4.5 mm centre hole sits on a printed spigot on an M2 insert boss; M2 screw plus washer (OD >= 6) clamps it.",
     "pcbW": 32.0, "pcbD": 13.2, "pcbT": 1.6,
-    "holeX": 15.4,
+    "holeX": 15.4, "holeD": 4.5,
     "transD": 11.8, "transH": 8.4, "transFromEdge": 6.5,
     "centerX": -20.0, "centerZ": 17.1,
-    "bossD": 5.0,
+    "bossD": 5.0, "spigotD": 4.2, "spigotH": 1.0,
     "grilleSlots": 5, "grilleSlotW": 1.2, "grilleSlotL": 9.0, "grillePitch": 2.2
   },
 
