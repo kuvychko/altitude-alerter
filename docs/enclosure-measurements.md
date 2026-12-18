@@ -13,20 +13,20 @@ Orientation: glass side up, pin header on the left (landscape).
 
 | Item | Typical | Measured |
 | --- | ---: | ---: |
-| PCB width × height | 86.0 × 50.0 | |
-| PCB thickness | 1.6 | |
-| Mounting hole diameter | 3.0–3.2 | |
-| Hole centers (4×), X, Y | ~3, ~3 / 83, 3 / 3, 47 / 83, 47 | |
-| Glass outline W × H | ~69 × 50 | |
-| Glass outline offset from PCB lower-left, X, Y | | |
-| Glass top surface height above PCB bottom | ~5.5 | |
-| Active area W × H (lit pixels) | 57.6 × 43.2 | |
+| PCB width × height | 86.0 × 50.0 | 81.7 x 50.2 |
+| PCB thickness | 1.6 | 1.6 |
+| Mounting hole diameter | 3.0–3.2 | 3.2 |
+| Hole centers (4×), X, Y | ~3, ~3 / 83, 3 / 3, 47 / 83, 47 | 3.1, 3.1 / generate the rest of the offsets using width x height - hole distance from the edges are the same |
+| Glass outline W × H | ~69 × 50 | 69.5 x 50.0 |
+| Glass outline offset from PCB lower-left, X, Y | 5.7 | 0.2 |
+| Glass top surface height above PCB bottom | ~5.5 | 3.0 |
+| Active area W × H (lit pixels) | 57.6 × 43.2 | not sure |
 | Active area offset from PCB lower-left, X, Y | | |
-| Flex ribbon side (which edge) and its bulge beyond the glass | | |
-| Pin header: edge, pin count, pitch, height above PCB | 14 pin, 2.54 | |
-| Tallest component on the back side, height below PCB | | |
-| SD card slot present? Its edge and overhang | | |
-| Will you solder wires straight to the header holes, or keep the pins? | | |
+| Flex ribbon side (which edge) and its bulge beyond the glass | left side | I included it in the glass dimension - it's ~0.2 |
+| Pin header: edge, pin count, pitch, height above PCB | 14 pin, 2.54 | left edge. 8.4 from the top of the PCB (opposite of the glass), 1.2 from the bottom of the PCB (glass-side) |
+| Tallest component on the back side, height below PCB | SD card pocket | 2.9 |
+| SD card slot present? Its edge and overhang | yes | no overhang |
+| Will you solder wires straight to the header holes, or keep the pins? | keep the pins - desoldering will be tricky, even with hot air | |
 
 ## Bourns PEC11R-4220F-S0024 encoder (×2)
 
@@ -61,12 +61,14 @@ Knurled metal knobs for 6 mm shafts, already proven with these encoders.
 
 | Item | Measured |
 | --- | ---: |
-| Outer diameter (largest, including any skirt) | |
-| Overall height | |
-| Bore depth (how far the shaft goes in) | |
-| Retention: set screw or push-on (D-bore) | |
-| Underside: flat, or recessed so it can clear the nut? Recess diameter and depth | |
-| Gap you like between the knob underside and the panel | |
+| Outer diameter (largest, including any skirt) | 18.0 |
+| Overall height | 18.5 |
+| Bore depth (how far the shaft goes in) | 16.0 |
+| Retention: set screw or push-on (D-bore) | set screw |
+| Underside: flat, or recessed so it can clear the nut? Recess diameter and depth | recessed: depth 2.8, diameter 15.8 |
+| Gap you like between the knob underside and the panel | 1.0 |
+
+I propose we aim for 20-25mm gap between the center of the knob and the visible edge of the LCD.
 
 ## Waveshare RP2040-Zero
 
@@ -74,50 +76,51 @@ Orientation: component side up, USB-C at the bottom.
 
 | Item | Typical | Measured |
 | --- | ---: | ---: |
-| PCB W × H × thickness | 18.0 × 23.5 × 1.0 | |
-| USB-C receptacle width, height above PCB bottom, overhang past the edge | ~9.0 / ~3.3 / | |
-| USB-C center offset from the left edge | 9.0 | |
-| BOOT button position X, Y, and height | | |
-| RESET button position X, Y, and height | | |
-| Tallest component height | | |
-| Any mounting holes? (Assume none: castellated) | none | |
+| PCB W × H × thickness | 18.0 × 23.5 × 1.0 | 18.0 × 23.5 × 1.0 |
+| USB-C receptacle width, height above PCB bottom, overhang past the edge | ~9.0 / ~3.3 / | 8.9 / 3.0 |
+| USB-C center offset from the left edge | 9.0 | 9.0 |
+| BOOT button position X, Y, and height | 13.5 / 16.0 / 2.5 | measured from bottom left edge |
+| RESET button position X, Y, and height | 4.5 / 16.0 / 2.5  | measured from bottom left edge |
+| Tallest component height | 0.5 | LED |
+| Tallest component height on the back side | 1.0 | 5-led SMD IC |
+| Any mounting holes? (Assume none: castellated) | none | none |
 
 ## DFRobot Gravity BMP581 (SEN0665?)
 
 | Item | Typical | Measured |
 | --- | ---: | ---: |
-| Board marking (confirm SEN0665) | | |
-| PCB W × H × thickness | | |
-| Mounting hole diameter and centers | 3.1 | |
-| Sensor package position X, Y (the vent hole on top) | | |
-| Connector type and edge (Gravity 4-pin PH2.0?) and its height | | |
+| Board marking (confirm SEN0665) | BMP581 | BMP581 |
+| PCB W × H × thickness | 32.3 x 27.0 x 1.6 | |
+| Mounting hole diameter and centers | 3.1 | 3.2 - centers offset from each edge by 2.6 |
+| Sensor package position X, Y (the vent hole on top) measured from bottom left corner | 19.0 | 13.0 |
+| Connector type and edge (Gravity 4-pin PH2.0) and its height | 4-pin connector, left edge of the board (centered at the horizontal mid-line, flush with left edge) | 7.5 x 12 x 5.7 width x height x depth |
 
 ## BMP280 breakout
 
 | Item | Typical | Measured |
 | --- | ---: | ---: |
-| PCB W × H × thickness | ~11.5 × 15.0 × 1.0 | |
-| Mounting hole(s) diameter and centers | | |
-| Sensor package position X, Y | | |
-| Header edge and pin count | 6 | |
+| PCB W × H × thickness | ~11.5 × 15.0 × 1.0 | 12.2 x 15.6 x 1.6 |
+| Mounting hole(s) diameter and centers | 3.2 | 2.4 off edge - two holes opposite of the header vias |
+| Sensor package position X, Y | 8.0 | 8.0 |
+| Header edge and pin count | 6 | left edge |
 
 ## 5 V passive piezo module
 
 | Item | Typical | Measured |
 | --- | ---: | ---: |
-| PCB W × H × thickness | | |
-| Mounting hole(s) diameter and centers | | |
-| Transducer diameter, height, and center X, Y | ~12 / ~9.5 | |
-| Sound opening on top of the transducer? | | |
-| Header edge, pin count, height | | |
+| PCB W × H × thickness | 32.0 x 13.2 x 1.6 | |
+| Mounting hole(s) diameter and centers | 4.5 | mid-board, x=15.4 and y = 6.7 |
+| Transducer diameter, height, and center X, Y | ~12 / ~9.5 | 11.8 / 8.4 |
+| Sound opening on top of the transducer? | yes | |
+| Header edge, pin count, height | no header - three vias, right edge | |
 
 ## Hardware on hand
 
 | Item | Measured |
 | --- | ---: |
-| M3 heat-set insert: OD, length, and the recommended hole diameter | |
-| M2 heat-set insert: OD, length, and the recommended hole diameter | |
-| M3 screws available (lengths, head type) | |
-| M2 screws available (lengths, head type) | |
+| M3 heat-set insert: OD, length, and the recommended hole diameter | 4.6 x 5.7 x 4.0 |
+| M2 heat-set insert: OD, length, and the recommended hole diameter | 3.2 x 6 x 3.0 |
+| M3 screws available (lengths, head type) | wide variety |
+| M2 screws available (lengths, head type) | wide variety |
 | USB-C cable plug body: width, thickness, overmold length (for the bottom cutout) | |
-| Silicone wire gauge (AWG) and outer diameter | |
+| Silicone wire gauge (AWG) and outer diameter | 26 AWG, 1.4 mm OD |
