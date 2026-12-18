@@ -1,0 +1,53 @@
+# CLAUDE.md
+
+Guidance for Claude Code in this repository.
+
+## Project
+
+Altitude Alerter is a standalone barometric altitude reminder: an RP2040-Zero, a BMP581 (primary), a BMP280 (consistency monitor), a 320×240 ILI9341 TFT, two PEC11R encoders and a passive piezo, on USB power. It is an experimental bench and simulator prototype only, with no aircraft connection and no flight approval. Keep that disclaimer in user-facing docs, and never word anything as if the device is fit for flight use.
+
+The spec is `docs/altitude-alerter.md`. Read it before changing behavior. When a design decision changes, update the spec in the same change.
+
+## Public repo rules
+
+This repository is public.
+
+- Never commit personal names, email addresses, aircraft tail numbers, home or airfield locations, flight logs, or real flight traces. The owner's name in `LICENSE` and git authorship is the only exception.
+- Publish synthetic traces only (`tests/traces/`). Real captures stay in the git-ignored `captures/` folder.
+- Never commit proprietary binaries: the SolidWorks interop DLLs, vendor SDKs or datasheet PDFs. Link to them instead.
+- Before any push, grep the diff for identifiers and secrets.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `docs/` | Spec, measurements, bench results |
+| `cad/` | Enclosure: `SwBuild/` generator (C#), `params.json`, exports in `out/` (CERN-OHL-P-2.0) |
+| `core/` | Portable C++ logic. No Arduino headers, so it builds and runs on the desktop against traces |
+| `firmware/` | Arduino-core RP2040 device code: drivers and glue only |
+| `tools/` | Python (run with `uv`) capture and analysis tools |
+| `tests/traces/` | Synthetic input traces |
+
+Licenses: MIT for everything except `cad/`, which is CERN-OHL-P-2.0.
+
+## Design invariants (from the spec)
+
+- State names are SYNC, SELECTED, APPROACH, IN BAND, EDGE, HIGH/LOW and INVALID. Never add LEVEL, HOLD or ALT ENGAGED; the device cannot know any of those.
+- The 500 / 100 / 150 ft thresholds are test settings. Keep them configurable, not hard-coded literals scattered through the code.
+- Use unrounded estimates in the alert logic. Never infer passage across missing data, a trim step or a target edit.
+- There is no automatic sensor failover in v1. Never continuously re-zero to hide disagreement between sensors.
+- Monitoring must never block on USB serial.
+
+## Enclosure (CAD)
+
+- The tool is SOLIDWORKS 3DEXPERIENCE R2026x (Makers edition), driven over COM by the .NET 9 console project `cad/SwBuild`. It references the interop DLLs from the local install through the MSBuild property `SwApiDir`; they are not copied or committed.
+- Source of truth: the generator code plus `cad/params.json`. If something is changed by hand in the SolidWorks GUI, port it back into the generator; don't let the model and the code diverge.
+- Commit STEP and 3MF exports in `cad/out/` so people without SolidWorks can use them. Files saved by the Makers edition carry a license watermark, so treat the exports as the shareable artifacts.
+- Design rules: FDM printing, two-piece clamshell, M3 heat-set brass inserts for the shell and M2 inserts for internal modules, point-to-point silicone wiring (no carrier PCB), and 0.2–0.3 mm clearance fits. Part dimensions come from caliper measurements in `docs/enclosure-measurements.md`, not from listings alone.
+- Layout: TFT centered, an encoder on each side, the piezo grille on the top face, the RP2040-Zero USB-C port on the bottom face, and a vented sensor bay kept away from heat sources and the piezo.
+
+## Commands
+
+<!-- Fill in as each piece lands. -->
+- Build the CAD generator: `dotnet build cad/SwBuild`
+- Run the SolidWorks spike: `dotnet run --project cad/SwBuild -- spike`

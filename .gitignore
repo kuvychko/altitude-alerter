@@ -1,0 +1,30 @@
+# .NET
+bin/
+obj/
+*.user
+
+# SolidWorks lock / backup / temp files
+~$*
+*.SLDBAK
+*.swbak
+cad/out/scratch/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Firmware builds
+.pio/
+build/
+
+# Local captures (publish only synthetic traces, see CLAUDE.md)
+captures/
+*.local.*
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
