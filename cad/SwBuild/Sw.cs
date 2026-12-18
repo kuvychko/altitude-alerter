@@ -3,10 +3,19 @@ using SolidWorks.Interop.swconst;
 
 namespace SwBuild;
 
-/// <summary>Thin helpers over the SOLIDWORKS COM API. All API lengths are metres; helpers take millimetres.</summary>
+/// <summary>
+/// Thin helpers over the SOLIDWORKS COM API. All API lengths are metres; helpers take millimetres.
+///
+/// Every helper speaks the DESIGN frame: X right and Y up as seen from the front, Z into the case
+/// (front face at Z=0). That frame is left-handed, so it maps to the right-handed model frame as
+/// model = (x, y, -z). Only this class converts; callers never see model coordinates.
+/// </summary>
 static class Sw
 {
     public const double MM = 0.001;
+
+    /// <summary>Design ↔ model point conversion (an involution: the same flip both ways).</summary>
+    static double[] Flip(double x, double y, double z) => [x, y, -z];
 
     /// <summary>
     /// Attach to a running SOLIDWORKS. The 3DEXPERIENCE edition must be started through the
@@ -121,7 +130,7 @@ static class Sw
 
         double[] ToSketch(double x, double y, double z)
         {
-            var p = (MathPoint)_math.CreatePoint(new[] { x * MM, y * MM, z * MM });
+            var p = (MathPoint)_math.CreatePoint(new[] { x * MM, y * MM, -z * MM });
             return (double[])((MathPoint)p.MultiplyTransform(_toSketch)).ArrayData;
         }
 
@@ -141,6 +150,24 @@ static class Sw
                 throw new InvalidOperationException("CreateCircleByRadius failed.");
         }
 
+        public void Line(double x1, double y1, double z1, double x2, double y2, double z2)
+        {
+            var a = ToSketch(x1, y1, z1);
+            var b = ToSketch(x2, y2, z2);
+            if (_doc.SketchManager.CreateLine(a[0], a[1], 0, b[0], b[1], 0) is null)
+                throw new InvalidOperationException("CreateLine failed.");
+        }
+
+        /// <summary>Closed polygon through model points (mm).</summary>
+        public void Polygon(params (double X, double Y, double Z)[] pts)
+        {
+            for (int i = 0; i < pts.Length; i++)
+            {
+                var a = pts[i]; var b = pts[(i + 1) % pts.Length];
+                Line(a.X, a.Y, a.Z, b.X, b.Y, b.Z);
+            }
+        }
+
         public void Dispose() => _doc.SketchManager.InsertSketch(true);
     }
 
@@ -154,8 +181,28 @@ static class Sw
         return (Body2)bodies[0];
     }
 
-    /// <summary>Bounding box in mm: [xmin, ymin, zmin, xmax, ymax, zmax].</summary>
-    public static double[] BoxMm(Body2 body) => ((double[])body.GetBodyBox()).Select(v => v / MM).ToArray();
+    /// <summary>Bounding box in design mm: [xmin, ymin, zmin, xmax, ymax, zmax].</summary>
+    public static double[] BoxMm(Body2 body)
+    {
+        var b = ((double[])body.GetBodyBox()).Select(v => v / MM).ToArray();
+        return [b[0], b[1], -b[5], b[3], b[4], -b[2]];
+    }
+
+    /// <summary>Blind extrusion of a sketch on a default reference plane, toward design +Z.</summary>
+    public static Feature ExtrudeFromPlane(ModelDoc2 doc, double depthMm) => Extrude(doc, depthMm, flip: true);
+
+    /// <summary>Extrusion of a reference-plane sketch from design Z=startMm to Z=startMm+depthMm.</summary>
+    public static Feature ExtrudeFromPlane(ModelDoc2 doc, double startMm, double depthMm)
+    {
+        var f = doc.FeatureManager.FeatureExtrusion2(
+            true, false, true,
+            (int)swEndConditions_e.swEndCondBlind, 0, depthMm * MM, 0,
+            false, false, false, false, 0, 0,
+            false, false, false, false,
+            true, true, true,
+            (int)swStartConditions_e.swStartOffset, startMm * MM, true);
+        return f ?? throw new InvalidOperationException("Offset extrusion failed.");
+    }
 
     /// <summary>Straight edges whose endpoints (mm) satisfy the predicate.</summary>
     public static List<Edge> LinearEdges(Body2 body, Func<double[], double[], bool> match)
@@ -165,8 +212,9 @@ static class Sw
         {
             if (e.GetStartVertex() is not Vertex v0 || e.GetEndVertex() is not Vertex v1) continue;
             if (!((Curve)e.GetCurve()).IsLine()) continue;
-            var a = ((double[])v0.GetPoint()).Select(v => v / MM).ToArray();
-            var b = ((double[])v1.GetPoint()).Select(v => v / MM).ToArray();
+            var pa = (double[])v0.GetPoint(); var pb = (double[])v1.GetPoint();
+            var a = Flip(pa[0] / MM, pa[1] / MM, pa[2] / MM);
+            var b = Flip(pb[0] / MM, pb[1] / MM, pb[2] / MM);
             if (match(a, b)) result.Add(e);
         }
         return result;
@@ -176,9 +224,10 @@ static class Sw
     public static List<Edge> EdgesAlong(Body2 body, int axis) =>
         LinearEdges(body, (a, b) => Enumerable.Range(0, 3).All(i => i == axis || Math.Abs(a[i] - b[i]) < 1e-6));
 
-    /// <summary>The planar face with the given outward normal that lies furthest along it.</summary>
+    /// <summary>The planar face with the given outward (design) normal that lies furthest along it.</summary>
     public static Face2 OuterPlanarFace(Body2 body, double nx, double ny, double nz)
     {
+        nz = -nz;
         Face2? best = null;
         double bestD = double.NegativeInfinity;
         foreach (Face2 f in (object[])body.GetFaces())
@@ -192,9 +241,14 @@ static class Sw
         return best ?? throw new InvalidOperationException($"No planar face with normal ({nx}, {ny}, {nz}).");
     }
 
-    /// <summary>The largest planar face with the given outward normal lying at `at` mm along that normal.</summary>
+    /// <summary>
+    /// The largest planar face with the given outward (design) normal lying at `at` mm along that
+    /// normal, e.g. (0,0,1) at 2.4 is a face at design Z=2.4 facing into the case.
+    /// </summary>
     public static Face2 PlanarFaceAt(Body2 body, double nx, double ny, double nz, double atMm)
     {
+        double dnz = nz;
+        nz = -nz; // to model; distance along the normal is the same in both frames
         Face2? best = null;
         double bestArea = 0;
         foreach (Face2 f in (object[])body.GetFaces())
@@ -207,7 +261,52 @@ static class Sw
             double area = f.GetArea();
             if (area > bestArea) { bestArea = area; best = f; }
         }
-        return best ?? throw new InvalidOperationException($"No planar face with normal ({nx}, {ny}, {nz}) at {atMm} mm.");
+        return best ?? throw new InvalidOperationException($"No planar face with normal ({nx}, {ny}, {dnz}) at {atMm} mm.");
+    }
+
+    /// <summary>Sketch on the planar face with outward normal n lying at `at` mm along n; geometry in model mm.</summary>
+    public static void SketchOn(SldWorks app, ModelDoc2 doc, (double X, double Y, double Z) n, double at, Action<ModelSketch> draw)
+    {
+        SelectEntities(doc, [PlanarFaceAt(SolidBody(doc), n.X, n.Y, n.Z, at)]);
+        using var s = new ModelSketch(app, doc);
+        draw(s);
+    }
+
+    public static readonly (double, double, double) PX = (1, 0, 0), NX = (-1, 0, 0), PY = (0, 1, 0), NY = (0, -1, 0), PZ = (0, 0, 1), NZ = (0, 0, -1);
+
+    public static List<Edge> FaceEdges(Face2 face) => ((object[])face.GetEdges()).Cast<Edge>().ToList();
+
+    /// <summary>Circular edges of the given radius (mm) whose centre satisfies the predicate (centre in mm).</summary>
+    public static List<Edge> CircularEdges(Body2 body, double radiusMm, Func<double[], bool>? where = null)
+    {
+        var result = new List<Edge>();
+        foreach (Edge e in (object[])body.GetEdges())
+        {
+            var curve = (Curve)e.GetCurve();
+            if (!curve.IsCircle()) continue;
+            var cp = (double[])curve.CircleParams; // centre xyz, axis xyz, radius
+            if (Math.Abs(cp[6] / MM - radiusMm) > 1e-4) continue;
+            var centre = Flip(cp[0] / MM, cp[1] / MM, cp[2] / MM);
+            if (where is null || where(centre)) result.Add(e);
+        }
+        return result;
+    }
+
+    /// <summary>Equal-distance 45° chamfer on the currently selected edges.</summary>
+    public static Feature Chamfer(ModelDoc2 doc, double distMm)
+    {
+        var f = doc.FeatureManager.InsertFeatureChamfer(
+            0, (int)swChamferType_e.swChamferAngleDistance, distMm * MM, Math.PI / 4, 0, 0, 0, 0);
+        return f ?? throw new InvalidOperationException("Chamfer failed.");
+    }
+
+    /// <summary>Shell the body, removing the currently selected face(s).</summary>
+    public static void Shell(ModelDoc2 doc, double thicknessMm)
+    {
+        int before = ((FeatureManager)doc.FeatureManager).GetFeatureCount(true);
+        doc.InsertFeatureShell(thicknessMm * MM, false);
+        if (((FeatureManager)doc.FeatureManager).GetFeatureCount(true) == before)
+            throw new InvalidOperationException("Shell failed.");
     }
 
     public static void SelectEntities(ModelDoc2 doc, IEnumerable<object> entities, int mark = 0, bool append = false)
@@ -266,41 +365,51 @@ static class Sw
     /// Publishes a part: STEP, 3MF and an isometric PNG go to outDir (committed); the native
     /// SLDPRT goes to outDir/sldprt (git-ignored, regenerable, Makers-watermarked).
     /// </summary>
-    public static void Export(SldWorks app, ModelDoc2 doc, string outDir, string name)
+    public static void Export(SldWorks app, ModelDoc2 doc, string outDir, string name, (double X, double Y, double Z)? isoFrom = null)
     {
-        doc.ShowNamedView2("*Isometric", (int)swStandardViews_e.swIsometricView);
-        doc.ViewZoomtofit2();
         app.SetUserPreferenceIntegerValue((int)swUserPreferenceIntegerValue_e.swStepAP, 214);
         foreach (var path in new[]
         {
             Path.Combine(outDir, "sldprt", name + ".SLDPRT"),
             Path.Combine(outDir, name + ".step"),
             Path.Combine(outDir, name + ".3mf"),
-            Path.Combine(outDir, name + ".png"),
         })
         {
             SaveAs(doc, path);
             Log($"wrote {Path.GetRelativePath(outDir, path)} ({new FileInfo(path).Length:N0} bytes)");
         }
+        // Default picture: from front-right-above.
+        var v = isoFrom ?? (0.6, 0.5, -1.0);
+        SaveViewAlong(app, doc, Path.Combine(outDir, name + ".png"), v.X, v.Y, v.Z);
+        Log($"wrote {name}.png");
     }
 
     /// <summary>
-    /// PNG looking along -dir (i.e. viewing the faces whose outward normal is +dir), e.g. (0,0,1)
-    /// shows the +Z side. Independent of the template's named views.
+    /// PNG of the model seen from direction (dx,dy,dz) in design coordinates: the viewer sits at
+    /// +dir looking back at the origin, e.g. (0,0,-1) is the front view. `up` is the screen-up hint.
     /// </summary>
     public static void SaveViewAlong(SldWorks app, ModelDoc2 doc, string path, double dx, double dy, double dz, double upX = 0, double upY = 1, double upZ = 0)
     {
         var view = (ModelView)doc.ActiveView;
-        // Orientation3 rows are the view's X (right), Y (up) and Z (toward viewer) axes in model space.
-        double[] z = [dx, dy, dz];
-        double[] y = [upX, upY, upZ];
+        // Orientation3 columns are the view's X (right), Y (up) and Z (toward viewer) axes in model
+        // space (rows give a transposed, i.e. mirrored-direction, view; axis-aligned views can't tell).
+        double[] z = Normalize(Flip(dx, dy, dz));
+        double[] y0 = Flip(upX, upY, upZ);
+        double dot = y0[0] * z[0] + y0[1] * z[1] + y0[2] * z[2];
+        double[] y = Normalize([y0[0] - dot * z[0], y0[1] - dot * z[1], y0[2] - dot * z[2]]);
         double[] x = [y[1] * z[2] - y[2] * z[1], y[2] * z[0] - y[0] * z[2], y[0] * z[1] - y[1] * z[0]];
         var math = (MathUtility)app.GetMathUtility();
-        double[] data = [x[0], x[1], x[2], y[0], y[1], y[2], z[0], z[1], z[2], 0, 0, 0, 1, 0, 0, 0];
+        double[] data = [x[0], y[0], z[0], x[1], y[1], z[1], x[2], y[2], z[2], 0, 0, 0, 1, 0, 0, 0];
         view.Orientation3 = (MathTransform)math.CreateTransform(data);
         doc.ViewZoomtofit2();
         doc.GraphicsRedraw2();
         SaveAs(doc, path);
+    }
+
+    static double[] Normalize(double[] v)
+    {
+        double n = Math.Sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+        return [v[0] / n, v[1] / n, v[2] / n];
     }
 
     /// <summary>Save or export by file extension (.SLDPRT, .step, .stl, .3mf, .png ...).</summary>

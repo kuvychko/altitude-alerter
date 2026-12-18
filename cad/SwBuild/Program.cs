@@ -12,14 +12,37 @@ switch (command)
         return 0;
 
     case "check":
-        Params.Load(Path.Combine(cadDir, "params.json"));
+        Console.WriteLine(new Layout(Params.Load(Path.Combine(cadDir, "params.json"))));
         Console.WriteLine("params.json OK");
         return 0;
+
+    case "front":
+    case "lid":
+    case "baycover":
+    case "all":
+    {
+        var layout = new Layout(Params.Load(Path.Combine(cadDir, "params.json")));
+        Console.WriteLine(layout);
+        var app = Connect();
+        if (command is "front" or "all") Front.Build(app, layout, outDir);
+        if (command is "lid" or "all") Lid.Build(app, layout, outDir);
+        if (command is "baycover" or "all") BayCover.Build(app, layout, outDir);
+        Console.WriteLine($"{command} OK");
+        return 0;
+    }
 
     case "coupon":
         Coupon.Build(Connect(), Params.Load(Path.Combine(cadDir, "params.json")), outDir);
         Console.WriteLine("Coupon OK");
         return 0;
+
+    case "fit":
+    {
+        var layout = new Layout(Params.Load(Path.Combine(cadDir, "params.json")));
+        int n = Fit.Run(Connect(), layout, outDir, probe: args.Contains("--probe"));
+        Console.WriteLine(n == 0 ? "Fit OK" : "Fit FAILED");
+        return n == 0 ? 0 : 1;
+    }
 
     default:
         Console.WriteLine("""

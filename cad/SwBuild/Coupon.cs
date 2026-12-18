@@ -33,7 +33,7 @@ static class Coupon
                 // Plate: front face at Z=0 (print bed), back face at Z=t.
                 Sw.SelectEntities(doc, [Sw.PlaneNormalTo(doc, 2)]);
                 using (var s = new Sw.ModelSketch(app, doc)) s.Rect(0, 0, 0, L, W, 0);
-                Sw.Extrude(doc, t);
+                Sw.ExtrudeFromPlane(doc, t);
 
                 // Encoder body pockets: rectangular rings on the back face.
                 SketchOnBack(app, doc, t, s =>

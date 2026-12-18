@@ -20,7 +20,37 @@ public sealed record CouponP(
     double[] EncoderClearances, double[] M3HoleVariants, double[] M2HoleVariants,
     double PocketWall, double PocketHeight, double BossHeight, double HoleExtraDepth);
 
-public sealed record Params(PrintP Print, InsertsP Inserts, EncoderP Encoder, KnobP Knob, CouponP Coupon)
+public sealed record TftP(
+    double PcbW, double PcbH, double PcbT, double HoleD, double HoleInset,
+    double GlassW, double GlassH, double GlassX, double GlassY, double GlassT,
+    double AaW, double AaH, double AaFromGlassLeft, double BackComponents, double HeaderPinsBack);
+
+public sealed record CaseP(
+    double InteriorDepth, double CornerR, double FrontEdgeR, double KnobToActiveEdge, double KnobSideMargin,
+    double TftClearance, double WindowMargin, double WindowChamfer, double TftStandoffD, double TftStandoffExtra,
+    double M3ClearanceD, double M3CountersinkD);
+
+public sealed record LidP(double Thickness, double LipHeight, double LipWidth, double LipClearance, double LipCornerSetback);
+
+public sealed record Rp2040P(
+    double W, double H, double T, double CenterX, double ButtonH, double BootX, double BootY, double PcbBackZ,
+    double UsbCutoutW, double UsbCutoutH, double UsbCutoutCenterZ,
+    double BootHoleD, double BootTubeOd, double BootTubeGap, double FingerW, double FingerT, double GrooveDepth);
+
+public sealed record PiezoP(
+    double PcbW, double PcbD, double PcbT, double HoleX, double TransD, double TransH, double TransFromEdge,
+    double CenterX, double CenterZ, double BossD, int GrilleSlots, double GrilleSlotW, double GrilleSlotL, double GrillePitch);
+
+public sealed record BoardP(double W, double H, double T, double HoleInset, double ConnectorH = 0);
+
+public sealed record SensorsP(
+    BoardP Bmp581, BoardP Bmp280, double StandoffD,
+    double BayX0, double BayX1, double BayY, double BayWall, double BayFrontZ,
+    int VentSlots, double VentSlotW, double VentSlotL, double VentX, double VentPitch, double BaffleX, double BaffleH);
+
+public sealed record Params(
+    PrintP Print, InsertsP Inserts, EncoderP Encoder, KnobP Knob, CouponP Coupon,
+    TftP Tft, CaseP Case, LidP Lid, Rp2040P Rp2040, PiezoP Piezo, SensorsP Sensors)
 {
     public static Params Load(string path)
     {

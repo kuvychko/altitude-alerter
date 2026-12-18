@@ -46,6 +46,8 @@ Licenses: MIT for everything except `cad/`, which is CERN-OHL-P-2.0.
   - Don't rely on plane names or orientation: this template's "Front Plane" is YZ. Use `Sw.PlaneNormalTo`, and write all sketch geometry in model coordinates through `Sw.ModelSketch`.
   - Never select by screen coordinates (`SelectByID2` with x/y/z): it depends on graphics and fails while updates are suppressed. Select topology by geometry (`EdgesAlong`, `OuterPlanarFace`, ...).
   - Build inside `Sw.Quiet` with `AddToDB` sketching, and check each generated part with a volume or bounding-box assertion.
+  - The design frame is X right *as seen from the front*, Y up, Z into the case (front face Z=0). It's left-handed, so `Sw` maps it to the model frame as (x, y, −z). All parts are modelled in this one assembly frame, and shared positions live in `Layout.cs`.
+  - `ModelView.Orientation3` takes the view axes as matrix **columns**. Axis-aligned views look the same either way, so check orientation with an oblique view.
 - Source of truth: the generator code plus `cad/params.json`. If something is changed by hand in the SolidWorks GUI, port it back into the generator; don't let the model and the code diverge.
 - Commit STEP and 3MF exports in `cad/out/` so people without SolidWorks can use them. Files saved by the Makers edition carry a license watermark, so treat the exports as the shareable artifacts.
 - Design rules: FDM printing, two-piece clamshell, M3 heat-set brass inserts for the shell and M2 inserts for internal modules, point-to-point silicone wiring (no carrier PCB), and 0.2–0.3 mm clearance fits. Part dimensions come from caliper measurements in `docs/enclosure-measurements.md`, not from listings alone.
@@ -57,4 +59,6 @@ Licenses: MIT for everything except `cad/`, which is CERN-OHL-P-2.0.
 - Build the CAD generator: `dotnet build cad/SwBuild`
 - Validate the design rules in `cad/params.json` (SolidWorks not needed): `dotnet run --project cad/SwBuild -- check`
 - Build the fit-test coupon: `dotnet run --project cad/SwBuild -- coupon`. Writes `cad/out/coupon-fit.{step,3mf,png}`.
+- Build the enclosure: `dotnet run --project cad/SwBuild -- all` (or `front`, `lid`, `baycover`). Writes STEP, 3MF and PNG files to `cad/out/`.
+- Fit check: `dotnet run --project cad/SwBuild -- fit` builds proxy solids for every module, assembles them with the printed parts, and fails on any interference. `fit --probe` adds a deliberate 50 mm³ overlap to prove the check works. Run it after every geometry change.
 - Run the SolidWorks spike: `dotnet run --project cad/SwBuild -- spike`. SolidWorks must already be running and logged in through the 3DEXPERIENCE launcher, because the tool attaches to it and a cold COM launch fails. Output goes to `cad/out/scratch/` (git-ignored).

@@ -20,7 +20,7 @@ static class Spike
                 Sw.SelectEntities(doc, [Sw.PlaneNormalTo(doc, 2)]);
                 using (var s = new Sw.ModelSketch(app, doc))
                     s.Rect(-W / 2, -H / 2, 0, W / 2, H / 2, 0);
-                Sw.Extrude(doc, T);
+                Sw.ExtrudeFromPlane(doc, T);
                 var box = Sw.BoxMm(Sw.SolidBody(doc));
                 Sw.Log($"extruded block, box [{string.Join(", ", box.Select(v => v.ToString("0.###")))}] mm");
                 if (Math.Abs(box[5] - box[2] - T) > 1e-6 || box[2] < -1e-6)

@@ -35,6 +35,69 @@
     "panelGap": 1.0
   },
 
+  "tft": {
+    "_comment": "Glass-side view, header/flex on the left. glassT = glass top above the PCB's glass-side surface. Active area is assumed (standard 2.8in panel) until measured.",
+    "pcbW": 81.7, "pcbH": 50.2, "pcbT": 1.6,
+    "holeD": 3.2, "holeInset": 3.1,
+    "glassW": 69.5, "glassH": 50.0, "glassX": 5.7, "glassY": 0.2, "glassT": 3.0,
+    "aaW": 57.6, "aaH": 43.2, "aaFromGlassLeft": 8.4,
+    "backComponents": 2.9, "headerPinsBack": 8.4
+  },
+
+  "case": {
+    "_comment": "Origin: centre of the TFT active area on the front face; X right, Y up, Z into the case.",
+    "interiorDepth": 24.5,
+    "cornerR": 6.0,
+    "frontEdgeR": 1.5,
+    "knobToActiveEdge": 22.5,
+    "knobSideMargin": 6.5,
+    "tftClearance": 0.9,
+    "windowMargin": 0.5,
+    "windowChamfer": 1.2,
+    "tftStandoffD": 4.8,
+    "tftStandoffExtra": 0.1,
+    "m3ClearanceD": 3.4,
+    "m3CountersinkD": 6.4
+  },
+
+  "lid": {
+    "thickness": 2.4,
+    "lipHeight": 2.0,
+    "lipWidth": 1.6,
+    "lipClearance": 0.2,
+    "lipCornerSetback": 9.0
+  },
+
+  "rp2040": {
+    "_comment": "Mounted parallel to the front, component side facing the lid, USB-C through the bottom wall. Button X/Y measured component side up, USB at bottom, from lower-left.",
+    "w": 18.0, "h": 23.5, "t": 1.0, "centerX": -12.0,
+    "buttonH": 2.5, "bootX": 13.5, "bootY": 16.0,
+    "pcbBackZ": 18.0,
+    "usbCutoutW": 11.5, "usbCutoutH": 6.5, "usbCutoutCenterZ": 20.0,
+    "bootHoleD": 2.5, "bootTubeOd": 5.0, "bootTubeGap": 0.5,
+    "fingerW": 8.0, "fingerT": 2.8, "grooveDepth": 1.0
+  },
+
+  "piezo": {
+    "_comment": "Transducer up against a grille in the top wall; board hangs on an M2 insert boss through its centre hole.",
+    "pcbW": 32.0, "pcbD": 13.2, "pcbT": 1.6,
+    "holeX": 15.4,
+    "transD": 11.8, "transH": 8.4, "transFromEdge": 6.5,
+    "centerX": -20.0, "centerZ": 17.1,
+    "bossD": 5.0,
+    "grilleSlots": 5, "grilleSlotW": 1.2, "grilleSlotL": 9.0, "grillePitch": 2.2
+  },
+
+  "sensors": {
+    "_comment": "Both boards on the lid, component side (ports) facing the lid, in a walled bay with vents through the lid.",
+    "bmp581": { "w": 32.3, "h": 27.0, "t": 1.6, "holeInset": 2.6, "connectorH": 5.7 },
+    "bmp280": { "w": 12.2, "h": 15.6, "t": 1.6, "holeInset": 2.4 },
+    "standoffD": 5.0,
+    "bayX0": 0.0, "bayX1": 43.0, "bayY": 24.0, "bayWall": 1.6, "bayFrontZ": 15.0,
+    "ventSlots": 4, "ventSlotW": 1.5, "ventSlotL": 8.0, "ventX": 33.0, "ventPitch": 3.0,
+    "baffleX": 19.5, "baffleH": 5.0
+  },
+
   "coupon": {
     "encoderClearances": [0.1, 0.2, 0.3],
     "m3HoleVariants": [3.9, 4.0, 4.1],
