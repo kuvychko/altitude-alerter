@@ -41,6 +41,11 @@ Licenses: MIT for everything except `cad/`, which is CERN-OHL-P-2.0.
 ## Enclosure (CAD)
 
 - The tool is SOLIDWORKS 3DEXPERIENCE R2026x (Makers edition), driven over COM by the .NET 9 console project `cad/SwBuild`. It references the interop DLLs from the local install through the MSBuild property `SwApiDir`; they are not copied or committed.
+- SolidWorks API rules learned the hard way (keep them):
+  - Run SolidWorks with **CommandManager turned off**. In 2027 SP0, its tab layout code (`swCMBar::SetAnalysisPreparationTabVisibility`) crashes SolidWorks whenever an API call opens or closes a sketch. The SolidWorks journal (`%APPDATA%\SolidWorks\SOLIDWORKS <year>\swxJRNL.swj`, or `.BAK` after a crash) records the stack trace.
+  - Don't rely on plane names or orientation: this template's "Front Plane" is YZ. Use `Sw.PlaneNormalTo`, and write all sketch geometry in model coordinates through `Sw.ModelSketch`.
+  - Never select by screen coordinates (`SelectByID2` with x/y/z): it depends on graphics and fails while updates are suppressed. Select topology by geometry (`EdgesAlong`, `OuterPlanarFace`, ...).
+  - Build inside `Sw.Quiet` with `AddToDB` sketching, and check each generated part with a volume or bounding-box assertion.
 - Source of truth: the generator code plus `cad/params.json`. If something is changed by hand in the SolidWorks GUI, port it back into the generator; don't let the model and the code diverge.
 - Commit STEP and 3MF exports in `cad/out/` so people without SolidWorks can use them. Files saved by the Makers edition carry a license watermark, so treat the exports as the shareable artifacts.
 - Design rules: FDM printing, two-piece clamshell, M3 heat-set brass inserts for the shell and M2 inserts for internal modules, point-to-point silicone wiring (no carrier PCB), and 0.2–0.3 mm clearance fits. Part dimensions come from caliper measurements in `docs/enclosure-measurements.md`, not from listings alone.
@@ -50,4 +55,4 @@ Licenses: MIT for everything except `cad/`, which is CERN-OHL-P-2.0.
 
 <!-- Fill in as each piece lands. -->
 - Build the CAD generator: `dotnet build cad/SwBuild`
-- Run the SolidWorks spike: `dotnet run --project cad/SwBuild -- spike`
+- Run the SolidWorks spike: `dotnet run --project cad/SwBuild -- spike`. SolidWorks must already be running and logged in through the 3DEXPERIENCE launcher, because the tool attaches to it and a cold COM launch fails. Output goes to `cad/out/scratch/` (git-ignored).

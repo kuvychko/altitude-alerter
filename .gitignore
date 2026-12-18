@@ -22,6 +22,10 @@ build/
 captures/
 *.local.*
 
+# Vendor datasheets: link to them, don't redistribute (see CLAUDE.md)
+/*.pdf
+datasheets/
+
 # OS / editor
 Thumbs.db
 Desktop.ini
