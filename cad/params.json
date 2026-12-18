@@ -1,0 +1,47 @@
+{
+  "_comment": "Enclosure parameters in mm. Part dimensions come from docs/enclosure-measurements.md; edit there first, then here.",
+
+  "print": {
+    "clearance": 0.2,
+    "wall": 2.4
+  },
+
+  "inserts": {
+    "m3": { "od": 4.6, "length": 5.7, "hole": 4.0, "bossOd": 8.0 },
+    "m2": { "od": 3.2, "length": 6.0, "hole": 3.0, "bossOd": 6.2 }
+  },
+
+  "encoder": {
+    "bodyW": 12.5,
+    "bodyH": 13.4,
+    "bodyDepth": 6.5,
+    "pinLength": 3.7,
+    "bushingD": 7.0,
+    "bushingLength": 7.0,
+    "shaftLength": 20.0,
+    "nutThickness": 2.0,
+    "washerThickness": 0.5,
+    "washerOd": 12.0,
+    "panelThickness": 3.5,
+    "bushingHoleClearance": 0.3
+  },
+
+  "knob": {
+    "od": 18.0,
+    "height": 18.5,
+    "boreDepth": 16.0,
+    "recessD": 15.8,
+    "recessDepth": 2.8,
+    "panelGap": 1.0
+  },
+
+  "coupon": {
+    "encoderClearances": [0.1, 0.2, 0.3],
+    "m3HoleVariants": [3.9, 4.0, 4.1],
+    "m2HoleVariants": [2.9, 3.0, 3.1],
+    "pocketWall": 1.6,
+    "pocketHeight": 3.5,
+    "bossHeight": 8.0,
+    "holeExtraDepth": 1.0
+  }
+}

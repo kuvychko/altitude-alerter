@@ -8,6 +8,7 @@ obj/
 *.SLDBAK
 *.swbak
 cad/out/scratch/
+cad/out/sldprt/
 
 # Python
 .venv/

@@ -192,6 +192,24 @@ static class Sw
         return best ?? throw new InvalidOperationException($"No planar face with normal ({nx}, {ny}, {nz}).");
     }
 
+    /// <summary>The largest planar face with the given outward normal lying at `at` mm along that normal.</summary>
+    public static Face2 PlanarFaceAt(Body2 body, double nx, double ny, double nz, double atMm)
+    {
+        Face2? best = null;
+        double bestArea = 0;
+        foreach (Face2 f in (object[])body.GetFaces())
+        {
+            var n = (double[])f.Normal;
+            if (Math.Abs(n[0] - nx) > 1e-6 || Math.Abs(n[1] - ny) > 1e-6 || Math.Abs(n[2] - nz) > 1e-6) continue;
+            var box = (double[])f.GetBox();
+            double d = (box[3] * nx + box[4] * ny + box[5] * nz) / MM;
+            if (Math.Abs(d - atMm) > 1e-4) continue;
+            double area = f.GetArea();
+            if (area > bestArea) { bestArea = area; best = f; }
+        }
+        return best ?? throw new InvalidOperationException($"No planar face with normal ({nx}, {ny}, {nz}) at {atMm} mm.");
+    }
+
     public static void SelectEntities(ModelDoc2 doc, IEnumerable<object> entities, int mark = 0, bool append = false)
     {
         var selMgr = (SelectionMgr)doc.SelectionManager;
@@ -220,12 +238,13 @@ static class Sw
         return f ?? throw new InvalidOperationException("Extrusion failed.");
     }
 
-    /// <summary>Blind cut of the active (just-closed) sketch.</summary>
-    public static Feature Cut(ModelDoc2 doc, double depthMm, bool flip = false)
+    /// <summary>Cut of the active (just-closed) sketch into the material, blind or (depth null) through all.</summary>
+    public static Feature Cut(ModelDoc2 doc, double? depthMm, bool flip = false)
     {
+        int end = depthMm is null ? (int)swEndConditions_e.swEndCondThroughAll : (int)swEndConditions_e.swEndCondBlind;
         var f = doc.FeatureManager.FeatureCut4(
             true, false, flip,
-            (int)swEndConditions_e.swEndCondBlind, 0, depthMm * MM, 0,
+            end, 0, (depthMm ?? 0) * MM, 0,
             false, false, false, false, 0, 0,
             false, false, false, false,
             false, true, true, true, true, false,
@@ -241,6 +260,47 @@ static class Sw
             (int)swFeatureFilletType_e.swFeatureFilletType_Simple, 0, 0,
             null, null, null, null, null, null, null);
         return f ?? throw new InvalidOperationException("Fillet failed.");
+    }
+
+    /// <summary>
+    /// Publishes a part: STEP, 3MF and an isometric PNG go to outDir (committed); the native
+    /// SLDPRT goes to outDir/sldprt (git-ignored, regenerable, Makers-watermarked).
+    /// </summary>
+    public static void Export(SldWorks app, ModelDoc2 doc, string outDir, string name)
+    {
+        doc.ShowNamedView2("*Isometric", (int)swStandardViews_e.swIsometricView);
+        doc.ViewZoomtofit2();
+        app.SetUserPreferenceIntegerValue((int)swUserPreferenceIntegerValue_e.swStepAP, 214);
+        foreach (var path in new[]
+        {
+            Path.Combine(outDir, "sldprt", name + ".SLDPRT"),
+            Path.Combine(outDir, name + ".step"),
+            Path.Combine(outDir, name + ".3mf"),
+            Path.Combine(outDir, name + ".png"),
+        })
+        {
+            SaveAs(doc, path);
+            Log($"wrote {Path.GetRelativePath(outDir, path)} ({new FileInfo(path).Length:N0} bytes)");
+        }
+    }
+
+    /// <summary>
+    /// PNG looking along -dir (i.e. viewing the faces whose outward normal is +dir), e.g. (0,0,1)
+    /// shows the +Z side. Independent of the template's named views.
+    /// </summary>
+    public static void SaveViewAlong(SldWorks app, ModelDoc2 doc, string path, double dx, double dy, double dz, double upX = 0, double upY = 1, double upZ = 0)
+    {
+        var view = (ModelView)doc.ActiveView;
+        // Orientation3 rows are the view's X (right), Y (up) and Z (toward viewer) axes in model space.
+        double[] z = [dx, dy, dz];
+        double[] y = [upX, upY, upZ];
+        double[] x = [y[1] * z[2] - y[2] * z[1], y[2] * z[0] - y[0] * z[2], y[0] * z[1] - y[1] * z[0]];
+        var math = (MathUtility)app.GetMathUtility();
+        double[] data = [x[0], x[1], x[2], y[0], y[1], y[2], z[0], z[1], z[2], 0, 0, 0, 1, 0, 0, 0];
+        view.Orientation3 = (MathTransform)math.CreateTransform(data);
+        doc.ViewZoomtofit2();
+        doc.GraphicsRedraw2();
+        SaveAs(doc, path);
     }
 
     /// <summary>Save or export by file extension (.SLDPRT, .step, .stl, .3mf, .png ...).</summary>

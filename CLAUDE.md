@@ -55,4 +55,6 @@ Licenses: MIT for everything except `cad/`, which is CERN-OHL-P-2.0.
 
 <!-- Fill in as each piece lands. -->
 - Build the CAD generator: `dotnet build cad/SwBuild`
+- Validate the design rules in `cad/params.json` (SolidWorks not needed): `dotnet run --project cad/SwBuild -- check`
+- Build the fit-test coupon: `dotnet run --project cad/SwBuild -- coupon`. Writes `cad/out/coupon-fit.{step,3mf,png}`.
 - Run the SolidWorks spike: `dotnet run --project cad/SwBuild -- spike`. SolidWorks must already be running and logged in through the 3DEXPERIENCE launcher, because the tool attaches to it and a cold COM launch fails. Output goes to `cad/out/scratch/` (git-ignored).

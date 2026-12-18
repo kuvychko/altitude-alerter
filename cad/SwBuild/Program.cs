@@ -2,19 +2,40 @@ using SwBuild;
 
 string command = args.Length > 0 ? args[0] : "help";
 string cadDir = FindCadDir();
+string outDir = Path.Combine(cadDir, "out");
 
 switch (command)
 {
     case "spike":
-        var app = Sw.Connect();
-        Console.WriteLine($"Connected to SOLIDWORKS {app.RevisionNumber()}");
-        Spike.Run(app, Path.Combine(cadDir, "out", "scratch"));
+        Spike.Run(Connect(), Path.Combine(outDir, "scratch"));
         Console.WriteLine("Spike OK");
         return 0;
 
+    case "check":
+        Params.Load(Path.Combine(cadDir, "params.json"));
+        Console.WriteLine("params.json OK");
+        return 0;
+
+    case "coupon":
+        Coupon.Build(Connect(), Params.Load(Path.Combine(cadDir, "params.json")), outDir);
+        Console.WriteLine("Coupon OK");
+        return 0;
+
     default:
-        Console.WriteLine("usage: SwBuild <command>\n  spike   build a test block and export SLDPRT/STEP/STL/3MF/PNG to cad/out/scratch");
+        Console.WriteLine("""
+            usage: SwBuild <command>
+              check    validate cad/params.json design rules (no SOLIDWORKS needed)
+              coupon   build the fit-test coupon into cad/out
+              spike    build a test block into cad/out/scratch
+            """);
         return command == "help" ? 0 : 2;
+}
+
+static SolidWorks.Interop.sldworks.SldWorks Connect()
+{
+    var app = Sw.Connect();
+    Console.WriteLine($"Connected to SOLIDWORKS {app.RevisionNumber()}");
+    return app;
 }
 
 // cad/ is the directory that contains SwBuild/; walk up from the working directory to find it.
