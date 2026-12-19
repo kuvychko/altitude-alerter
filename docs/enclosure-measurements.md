@@ -124,3 +124,11 @@ Orientation: component side up, USB-C at the bottom.
 | M2 screws available (lengths, head type) | wide variety |
 | USB-C cable plug body: width, thickness, overmold length (for the bottom cutout) | |
 | Silicone wire gauge (AWG) and outer diameter | 26 AWG, 1.4 mm OD |
+
+## Fit-test coupon results (2026-12)
+
+| Feature | Variants printed | Best fit | Used in `cad/params.json` |
+| --- | --- | --- | --- |
+| Encoder body pocket, clearance per side | 0.1 / 0.2 / 0.3 | 0.1 (one dimple) | `encoder.pocketClearance` 0.1 |
+| M3 heat-set insert hole | 3.9 / 4.0 / 4.1 | 4.0 (two dimples) | `inserts.m3.hole` 4.0 |
+| M2 heat-set insert hole | 2.9 / 3.0 / 3.1 | 3.0 (two dimples) | `inserts.m2.hole` 3.0 |

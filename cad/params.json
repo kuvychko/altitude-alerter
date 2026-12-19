@@ -6,6 +6,7 @@
     "wall": 2.4
   },
 
+  "_inserts": "Hole diameters coupon-verified (2026-12): M3 4.0 and M2 3.0 set cleanly.",
   "inserts": {
     "m3": { "od": 4.6, "length": 5.7, "hole": 4.0, "bossOd": 8.0 },
     "m2": { "od": 3.2, "length": 6.0, "hole": 3.0, "bossOd": 6.2 }
@@ -23,7 +24,9 @@
     "washerThickness": 0.5,
     "washerOd": 12.0,
     "panelThickness": 3.5,
-    "bushingHoleClearance": 0.3
+    "bushingHoleClearance": 0.3,
+    "_pocketClearance": "Per side, body to registration pocket. Coupon-verified (2026-12): 0.1 fits snug without rotation.",
+    "pocketClearance": 0.1
   },
 
   "knob": {

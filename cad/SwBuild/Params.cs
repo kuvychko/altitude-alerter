@@ -12,7 +12,7 @@ public sealed record EncoderP(
     double BodyW, double BodyH, double BodyDepth, double PinLength,
     double BushingD, double BushingLength, double ShaftLength,
     double NutThickness, double WasherThickness, double WasherOd,
-    double PanelThickness, double BushingHoleClearance);
+    double PanelThickness, double BushingHoleClearance, double PocketClearance);
 
 public sealed record KnobP(double Od, double Height, double BoreDepth, double RecessD, double RecessDepth, double PanelGap);
 

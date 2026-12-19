@@ -63,7 +63,7 @@ sealed class Layout
 
         // Knobs flank the active area.
         KnobX = t.AaW / 2 + c.KnobToActiveEdge;
-        double cl = p.Print.Clearance;
+        double cl = e.PocketClearance;
         PocketInW = e.BodyW + 2 * cl; PocketInH = e.BodyH + 2 * cl;
         PocketOutW = PocketInW + 2 * p.Coupon.PocketWall; PocketOutH = PocketInH + 2 * p.Coupon.PocketWall;
 
