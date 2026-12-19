@@ -11,12 +11,12 @@ namespace SwBuild;
 /// </summary>
 static class Fit
 {
-    sealed record Box(double X0, double Y0, double Z0, double X1, double Y1, double Z1);
-    sealed record Cyl(double X, double Y, double D, double Z0, double Z1);
+    internal sealed record Box(double X0, double Y0, double Z0, double X1, double Y1, double Z1);
+    internal sealed record Cyl(double X, double Y, double D, double Z0, double Z1);
 
     public static int Run(SldWorks app, Layout L, string outDir, bool probe = false)
     {
-        string dir = Path.Combine(outDir, "scratch", "fit");
+        string dir = Path.Combine(outDir, "sldprt", "proxies");   // shared with the shell assembly
         var parts = new List<string>
         {
             Path.Combine(outDir, "sldprt", "front.SLDPRT"),
@@ -27,7 +27,7 @@ static class Fit
             if (!File.Exists(f)) throw new FileNotFoundException("Build the parts first (SwBuild all).", f);
 
         foreach (var (name, boxes, cyls) in Proxies(L))
-            parts.Add(BuildProxy(app, dir, name, boxes, cyls));
+            parts.Add(BuildProxy(app, dir, name, boxes, cyls, Shell.Colours[name]));
 
         // Self-test: a 10 × 1 × 5 mm block buried in the bottom wall must be reported (50 mm³).
         if (probe)
@@ -36,7 +36,7 @@ static class Fit
         return Check(app, parts);
     }
 
-    static IEnumerable<(string, Box[], Cyl[])> Proxies(Layout L)
+    internal static IEnumerable<(string Name, Box[] Boxes, Cyl[] Cyls)> Proxies(Layout L)
     {
         var p = L.P; var t = p.Tft; var e = p.Encoder; var r = p.Rp2040; var pz = p.Piezo; var s = p.Sensors;
         double glassZ0 = L.Wall + p.Case.TftStandoffExtra, pcbZ0 = L.TftPcbFrontZ, pcbZ1 = pcbZ0 + t.PcbT;
@@ -96,7 +96,8 @@ static class Fit
         ], []);
     }
 
-    static string BuildProxy(SldWorks app, string dir, string name, Box[] boxes, Cyl[] cyls)
+    internal static string BuildProxy(SldWorks app, string dir, string name, Box[] boxes, Cyl[] cyls,
+        (double R, double G, double B)? colour = null)
     {
         ModelDoc2 doc = Sw.NewPart(app);
         try
@@ -116,6 +117,8 @@ static class Fit
                     Sw.ExtrudeFromPlane(doc, c.Z0, c.Z1 - c.Z0);
                 }
             }
+            if (colour is var (cr, cg, cb))
+                doc.MaterialPropertyValues = new[] { cr, cg, cb, 0.5, 0.8, 0.3, 0.3, 0.0, 0.0 };
             string path = Path.Combine(dir, $"proxy-{name}.SLDPRT");
             Sw.SaveAs(doc, path);
             Sw.Log($"proxy {name}");

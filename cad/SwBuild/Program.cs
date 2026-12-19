@@ -24,6 +24,7 @@ switch (command)
         var layout = new Layout(Params.Load(Path.Combine(cadDir, "params.json")));
         Console.WriteLine(layout);
         var app = Connect();
+        Shell.CloseLeftovers(app, Path.Combine(outDir, "sldprt"));   // the review assembly holds the part files
         if (command is "front" or "all") Front.Build(app, layout, outDir);
         if (command is "lid" or "all") Lid.Build(app, layout, outDir);
         if (command is "baycover" or "all") BayCover.Build(app, layout, outDir);
@@ -36,10 +37,20 @@ switch (command)
         Console.WriteLine("Coupon OK");
         return 0;
 
+    case "shell":
+    {
+        var layout = new Layout(Params.Load(Path.Combine(cadDir, "params.json")));
+        Shell.Build(Connect(), layout, outDir);
+        Console.WriteLine("shell OK");
+        return 0;
+    }
+
     case "fit":
     {
         var layout = new Layout(Params.Load(Path.Combine(cadDir, "params.json")));
-        int n = Fit.Run(Connect(), layout, outDir, probe: args.Contains("--probe"));
+        var app = Connect();
+        Shell.CloseLeftovers(app, Path.Combine(outDir, "sldprt"));
+        int n = Fit.Run(app, layout, outDir, probe: args.Contains("--probe"));
         Console.WriteLine(n == 0 ? "Fit OK" : "Fit FAILED");
         return n == 0 ? 0 : 1;
     }
@@ -49,6 +60,9 @@ switch (command)
             usage: SwBuild <command>
               check    validate cad/params.json design rules (no SOLIDWORKS needed)
               coupon   build the fit-test coupon into cad/out
+              all      build front, lid and bay cover (or: front, lid, baycover)
+              fit      interference check of parts + module proxies (--probe: self-test)
+              shell    review assembly with exploded view, left open in SOLIDWORKS
               spike    build a test block into cad/out/scratch
             """);
         return command == "help" ? 0 : 2;
