@@ -36,7 +36,7 @@ public sealed record Rp2040P(
     double W, double H, double T, double CenterX, double ButtonH, double BootX, double BootY, double PcbBackZ,
     double UsbW, double UsbTop, double UsbShellH, double UsbOverhang, double UsbLength, double UsbProud,
     double UsbClearance, double BackPartsH, double EdgeSlotClearance,
-    double BootHoleD, double BootTubeOd, double BootTubeGap, double FingerW, double FingerT, double FingerLip, double FingerGap, double UsbBackPartsH);
+    double BootHoleD, double BootTubeOd, double BootTubeGap, double FingerW, double FingerT, double FingerLip, double FingerGap, double UsbBackPartsH, double UsbBackClear);
 
 public sealed record PiezoP(
     double PcbW, double PcbD, double PcbT, double HoleX, double HoleD, double TransD, double TransH, double TransFromEdge,

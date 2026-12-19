@@ -113,6 +113,7 @@ sealed class Layout
         var rp = P.Rp2040;
         Require(RpBottom - rp.EdgeSlotClearance - (-HalfH) >= 0.6, "RP2040 edge slot leaves less than 0.6 mm of bottom wall");
         Require(RpBottom < -InHalfH, "RP2040 edge does not reach the wall slot");
+        Require(rp.FingerGap + rp.FingerT <= rp.UsbBackClear - 0.2, "USB finger does not fit in the clear strip behind the receptacle");
         Require(s.BayX1 < KnobX - P.Encoder.BodyW / 2 - 1.0, "sensor bay too close to the right encoder");
         Require(s.BayX1 - s.BayX0 - 2 * s.BayWall >= s.Bmp581.W + 0.4, "BMP581 does not fit in the sensor bay");
         Require(2 * (s.BayY - s.BayWall) >= s.Bmp581.H + s.Bmp280.H + 1.0, "BMP581 + BMP280 do not fit in the bay height");

@@ -77,7 +77,8 @@ Orientation: component side up, USB-C at the bottom.
 | Item | Typical | Measured |
 | --- | ---: | ---: |
 | PCB W × H × thickness | 18.0 × 23.5 × 1.0 | 18.0 × 23.5 × 1.0 |
-| USB-C receptacle width, height above PCB bottom, overhang past the edge | ~9.0 / ~3.3 / | 8.9 / 3.0 / 1.0 |
+| USB-C receptacle width, height above PCB bottom, overhang past the edge | ~9.0 / ~3.3 / | 8.9 / 3.2 above the PCB top (shell sits on the board) / 1.0 |
+| USB-C receptacle length (front face to back end), clear strip behind it | | 7.4 / 3.0 |
 | USB-C center offset from the left edge | 9.0 | 9.0 |
 | BOOT button position X, Y, and height | 13.5 / 16.0 / 2.5 | measured from bottom left edge |
 | RESET button position X, Y, and height | 4.5 / 16.0 / 2.5  | measured from bottom left edge |
