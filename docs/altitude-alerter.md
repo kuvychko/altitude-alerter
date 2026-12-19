@@ -104,7 +104,27 @@ Use estimated_ft = H(filtered_p_581) + trim_ft. The paired displacements serve o
 
 If the Gravity board is SEN0665, begin with the [DFRobot I²C example](https://wiki.dfrobot.com/sen0665/docs/23432) and its BMP58X and RTU dependencies. Check the [module register map](https://wiki.dfrobot.com/sen0665/docs/23438) for firmware and identity. Probe 0x47 and 0x46. Verify RP2040 compatibility early. The [Bosch BMP280](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf) uses 0x76 or 0x77. Separate buses simplify fault injection and recovery. A shared bus is feasible if the board is pin constrained.
 
-Keep GPIO and pull-ups at 3.3 V. Verify module voltages before connecting. Leave pin numbers open until the RP2040 carrier is identified. Mount both ports in a common vented volume away from backlight heat, regulator heat and direct drafts. Compare enclosure-open and enclosure-closed step responses. Avoid air jets on the sensor ports.
+Keep GPIO and pull-ups at 3.3 V. Verify module voltages before connecting. Mount both ports in a common vented volume away from backlight heat, regulator heat and direct drafts. Compare enclosure-open and enclosure-closed step responses. Avoid air jets on the sensor ports.
+
+### Pin plan (Waveshare RP2040-Zero)
+
+Each group sits on the board edge that faces its module in the enclosure, so the point-to-point wires stay short. Check every pin against the silkscreen on the actual board before soldering.
+
+| Function | Pins | Board edge, facing |
+| --- | --- | --- |
+| BMP581, I²C0 | GP0 SDA, GP1 SCL | GP0–GP8 edge, toward the sensor bay |
+| BMP280, I²C1 | GP2 SDA, GP3 SCL | GP0–GP8 edge |
+| Right encoder | GP4 A, GP5 B, GP6 switch | GP0–GP8 edge |
+| Piezo PWM | GP7 (PWM slice 3, separate from the SPI clock on slice 5) | GP0–GP8 edge |
+| TFT, SPI1 | GP10 SCK, GP11 MOSI, GP12 MISO, GP13 CS, GP9 DC | GP9–GP13 edge, toward the TFT |
+| TFT control | GP14 RESET, GP15 LED (PWM-capable for dimming) | power edge |
+| Left encoder | GP26 A, GP27 B, GP28 switch | power edge, toward the left encoder |
+| Power | 5V (TFT and piezo supply, if their inputs need it), 3V3, GND | power edge |
+| Spare | GP8, GP29 | |
+
+The encoder common (C) and one switch pin go to GND at the encoder, so each encoder needs four wires. Use internal pull-ups for encoder and switch inputs, and verify that the I²C pull-ups on both sensor boards go to 3.3 V.
+
+Wiring is point-to-point silicone wire, coiled loosely inside the case without anchors. The BMP581 connects through its Gravity PH2.0 cable, so it can be unplugged. The BMP280 is soldered directly and has a short slack loop so the lid can be opened.
 
 ## Firmware boundaries
 
