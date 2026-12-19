@@ -30,7 +30,8 @@ public sealed record CaseP(
     double TftClearance, double WindowMargin, double WindowChamfer, double TftStandoffD, double TftStandoffExtra,
     double M3ClearanceD, double M3CountersinkD);
 
-public sealed record LidP(double Thickness, double LipHeight, double LipWidth, double LipClearance, double LipCornerSetback);
+public sealed record LidP(double Thickness, double LipHeight, double LipWidth, double LipClearance, double LipCornerSetback,
+    double MountX, double MountY, double MountBossLen);
 
 public sealed record Rp2040P(
     double W, double H, double T, double CenterX, double ButtonH, double BootX, double BootY, double PcbBackZ,

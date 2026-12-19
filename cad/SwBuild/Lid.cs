@@ -5,7 +5,7 @@ namespace SwBuild;
 /// <summary>
 /// Rear lid, modelled in the assembly frame (Z from LidInZ to LidOutZ) and printed outer face
 /// down, so all inner features grow toward the bed-opposite side. Carries the locating lip, lid
-/// screws, the RP2040 BOOT access tube and USB-retaining finger, and the walled sensor bay with vents.
+/// screws, four M3 mounting inserts for a bracket, the RP2040 BOOT access tube and USB-retaining finger, and the walled sensor bay with vents.
 /// </summary>
 static class Lid
 {
@@ -58,6 +58,10 @@ static class Lid
                 OnInner(sk => sk.Circle(L.Boot.X, L.Boot.Y, zi, r.BootTubeOd));
                 Sw.Extrude(doc, tubeLen);
 
+                // Mounting bosses for M3 inserts pressed in from the outside (bracket attachment).
+                OnInner(sk => { foreach (var (x, y) in L.MountHoles) sk.Circle(x, y, zi, p.Inserts.M3.BossOd); });
+                Sw.Extrude(doc, lid.MountBossLen);
+
                 // Finger pushing the USB receptacle's back end into the bottom wall (the board's other
                 // three edges carry solder pads), with a lip over the receptacle top against lifting.
                 double fx0 = r.CenterX - r.FingerW / 2, fx1 = r.CenterX + r.FingerW / 2;
@@ -106,6 +110,10 @@ static class Lid
                 if (csk.Count != 4) throw new InvalidOperationException($"Expected 4 lid screw edges, found {csk.Count}.");
                 Sw.SelectEntities(doc, csk, mark: 1);
                 Sw.Chamfer(doc, (c.M3CountersinkD - c.M3ClearanceD) / 2);
+
+                // Mount insert holes from the outside.
+                Sw.SketchOn(app, doc, Sw.PZ, zo, sk => { foreach (var (x, y) in L.MountHoles) sk.Circle(x, y, zo, p.Inserts.M3.Hole); });
+                Sw.Cut(doc, p.Inserts.M3.Length + 1.0);
 
                 // M2 insert holes in the sensor standoffs.
                 double standoffTip = zi - standoffLen;

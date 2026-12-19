@@ -68,7 +68,9 @@
     "lipHeight": 2.0,
     "lipWidth": 1.6,
     "lipClearance": 0.2,
-    "lipCornerSetback": 9.0
+    "lipCornerSetback": 9.0,
+    "_mount": "Four M3 heat-set inserts in the back for a future mounting bracket, behind the encoders where the lid has free depth.",
+    "mountX": 51.3, "mountY": 16.0, "mountBossLen": 5.0
   },
 
   "rp2040": {

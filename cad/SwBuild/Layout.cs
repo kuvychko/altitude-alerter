@@ -28,6 +28,8 @@ sealed class Layout
 
     // Lid screws / corner bosses
     public readonly (double X, double Y)[] CornerBosses;
+    // M3 insert positions in the lid for a mounting bracket.
+    public readonly (double X, double Y)[] MountHoles;
 
     // Piezo transducer centre X (board hangs on its centre hole; transducer sits toward its left end)
     public readonly double TransducerX;
@@ -80,6 +82,8 @@ sealed class Layout
         double innerR = c.CornerR - Wall;
         double bx = InHalfW - innerR, by = InHalfH - innerR;
         CornerBosses = [(-bx, -by), (bx, -by), (-bx, by), (bx, by)];
+        var lp = p.Lid;
+        MountHoles = [(-lp.MountX, -lp.MountY), (lp.MountX, -lp.MountY), (-lp.MountX, lp.MountY), (lp.MountX, lp.MountY)];
 
         // RP2040: left of centre to leave the right half for the sensor bay. The USB-C receptacle's
         // face is flush with the outer bottom surface, so the board edge reaches into the bottom wall.
@@ -110,6 +114,11 @@ sealed class Layout
         Require(KnobX + PocketOutW / 2 < InHalfW, "encoder pocket hits the side wall");
         var s = P.Sensors;
         Require(RpRight + 0.5 < s.BayX0, "RP2040 overlaps the sensor bay");
+        var m3 = P.Inserts.M3;
+        Require(m3.Length + 1.0 <= P.Lid.Thickness + P.Lid.MountBossLen - 0.6, "mount insert hole leaves less than 0.6 mm at the boss tip");
+        Require(P.Lid.MountX - m3.BossOd / 2 > s.BayX1 + 1.0, "mount boss too close to the sensor bay");
+        foreach (var (cx, cy) in CornerBosses)
+            Require(double.Hypot(Math.Abs(cx) - P.Lid.MountX, Math.Abs(cy) - P.Lid.MountY) > m3.BossOd + 1.0, "mount boss too close to a corner boss");
         var rp = P.Rp2040;
         Require(RpBottom - rp.EdgeSlotClearance - (-HalfH) >= 0.6, "RP2040 edge slot leaves less than 0.6 mm of bottom wall");
         Require(RpBottom < -InHalfH, "RP2040 edge does not reach the wall slot");
