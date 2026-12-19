@@ -40,7 +40,7 @@ static class BayCover
                 Sw.Extrude(doc, LipH);
 
                 // Gap in the lip at the wall's wire notch.
-                Sw.SketchOn(app, doc, Sw.PZ, zf + LipH, sk => sk.Rect(ox0, -8, zf + LipH, ox0 + LipW, -2, zf + LipH));
+                Sw.SketchOn(app, doc, Sw.PZ, zf + LipH, sk => sk.Rect(ox0, s.NotchY0, zf + LipH, ox0 + LipW, s.NotchY1, zf + LipH));
                 Sw.Cut(doc, LipH);
                 doc.ForceRebuild3(false);
             }

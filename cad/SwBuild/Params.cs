@@ -47,7 +47,8 @@ public sealed record BoardP(double W, double H, double T, double HoleInset, doub
 public sealed record SensorsP(
     BoardP Bmp581, BoardP Bmp280, double StandoffD,
     double BayX0, double BayX1, double BayY, double BayWall, double BayFrontZ,
-    int VentSlots, double VentSlotW, double VentSlotL, double VentX, double VentPitch, double BaffleX, double BaffleH);
+    int VentSlots, double VentSlotW, double VentSlotL, double VentX, double VentPitch, double BaffleX, double BaffleH,
+    double Bmp581Gap, double PlugProtrusion, double PlugH, double NotchY0, double NotchY1, double NotchDepth);
 
 public sealed record Params(
     PrintP Print, InsertsP Inserts, EncoderP Encoder, KnobP Knob, CouponP Coupon,

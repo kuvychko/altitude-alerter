@@ -92,11 +92,13 @@ static class Fit
         // Sensors: boards resting on the standoff tips, components toward the lid.
         double tip = L.LidInZ - (s.Bmp581.ConnectorH + 0.5);
         double inX0 = s.BayX0 + s.BayWall + 0.2, inY = s.BayY - s.BayWall - 0.2;
-        double ay0 = inY - s.Bmp581.H;
+        double ay0 = inY - s.Bmp581.H, ax0 = s.BayX0 + s.BayWall + s.Bmp581Gap, aym = (ay0 + inY) / 2;
         yield return ("sensors",
         [
-            new(inX0, ay0, tip - s.Bmp581.T, inX0 + s.Bmp581.W, inY, tip),
-            new(inX0, (ay0 + inY) / 2 - 6, tip, inX0 + 7.5, (ay0 + inY) / 2 + 6, tip + s.Bmp581.ConnectorH),
+            new(ax0, ay0, tip - s.Bmp581.T, ax0 + s.Bmp581.W, inY, tip),
+            new(ax0, aym - 6, tip, ax0 + 7.5, aym + 6, tip + s.Bmp581.ConnectorH),
+            // PH2.0 plug protruding from the connector edge.
+            new(ax0 - s.PlugProtrusion, aym - s.PlugH / 2, tip + 0.3, ax0, aym + s.PlugH / 2, tip + s.Bmp581.ConnectorH - 0.3),
             new(inX0, -inY, tip - s.Bmp280.T, inX0 + s.Bmp280.W, -inY + s.Bmp280.H, tip),
         ], []);
     }

@@ -130,8 +130,8 @@ static class Lid
 
                 // Wire entry notch in the bay's left wall, at its open (front) edge.
                 Sw.SketchOn(app, doc, Sw.NZ, -s.BayFrontZ, sk =>
-                    sk.Rect(s.BayX0, -8, s.BayFrontZ, s.BayX0 + bw, -2, s.BayFrontZ));
-                Sw.Cut(doc, 3.0);
+                    sk.Rect(s.BayX0, s.NotchY0, s.BayFrontZ, s.BayX0 + bw, s.NotchY1, s.BayFrontZ));
+                Sw.Cut(doc, s.NotchDepth);
                 Sw.Log("cuts");
 
                 doc.ForceRebuild3(false);
@@ -155,13 +155,14 @@ static class Lid
         return s.BayY - s.BayWall - 0.2 - s.Bmp581.H;
     }
 
-    /// <summary>Mounting-hole centres: BMP581 (4 corners) at the top of the bay, BMP280 (2, opposite its header) bottom-left.</summary>
+    /// <summary>Mounting-hole centres: BMP581 (4 corners) at the top of the bay, shifted right of the left wall
+    /// by Bmp581Gap for its plug; BMP280 (2, opposite its header) bottom-left.</summary>
     public static ((double X, double Y)[] B581, (double X, double Y)[] B280) SensorHoles(Layout L)
     {
         var s = L.P.Sensors;
         double inX0 = s.BayX0 + s.BayWall + 0.2, inY = s.BayY - s.BayWall - 0.2;
         var a = s.Bmp581; double ai = a.HoleInset;
-        double ax0 = inX0, ay1 = inY, ax1 = ax0 + a.W, ay0 = ay1 - a.H;
+        double ax0 = s.BayX0 + s.BayWall + s.Bmp581Gap, ay1 = inY, ax1 = ax0 + a.W, ay0 = ay1 - a.H;
         (double, double)[] b581 = [(ax0 + ai, ay0 + ai), (ax1 - ai, ay0 + ai), (ax0 + ai, ay1 - ai), (ax1 - ai, ay1 - ai)];
 
         var m = s.Bmp280; double mi = m.HoleInset;

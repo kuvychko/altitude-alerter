@@ -115,7 +115,8 @@ sealed class Layout
         Require(RpBottom < -InHalfH, "RP2040 edge does not reach the wall slot");
         Require(rp.FingerGap + rp.FingerT <= rp.UsbBackClear - 0.2, "USB finger does not fit in the clear strip behind the receptacle");
         Require(s.BayX1 < KnobX - P.Encoder.BodyW / 2 - 1.0, "sensor bay too close to the right encoder");
-        Require(s.BayX1 - s.BayX0 - 2 * s.BayWall >= s.Bmp581.W + 0.4, "BMP581 does not fit in the sensor bay");
+        Require(s.BayX0 + s.BayWall + s.Bmp581Gap + s.Bmp581.W <= s.BayX1 - s.BayWall - 0.2, "BMP581 (shifted for its plug) does not fit in the sensor bay");
+        Require(s.Bmp581Gap >= s.PlugProtrusion + 3.0, "no room for the BMP581 cable to bend after the plug");
         Require(2 * (s.BayY - s.BayWall) >= s.Bmp581.H + s.Bmp280.H + 1.0, "BMP581 + BMP280 do not fit in the bay height");
         var pz = P.Piezo;
         Require(pz.HoleX - pz.TransFromEdge - pz.TransD / 2 - pz.BossD / 2 >= 0.4, "piezo boss too close to the transducer");

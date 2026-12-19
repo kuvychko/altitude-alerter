@@ -101,7 +101,10 @@
     "standoffD": 5.0,
     "bayX0": 0.0, "bayX1": 43.0, "bayY": 24.0, "bayWall": 1.6, "bayFrontZ": 15.0,
     "ventSlots": 4, "ventSlotW": 1.5, "ventSlotL": 8.0, "ventX": 33.0, "ventPitch": 3.0,
-    "baffleX": 19.5, "baffleH": 5.0
+    "baffleX": 19.5, "baffleH": 5.0,
+    "_bmp581Gap": "Bay inner wall to the BMP581's connector edge: the side-entry PH2.0 plug protrudes plugProtrusion (measured), the rest lets the cable bend toward the wire notch.",
+    "bmp581Gap": 6.2, "plugProtrusion": 2.0, "plugH": 10.0,
+    "notchY0": -9.0, "notchY1": -1.0, "notchDepth": 3.5
   },
 
   "coupon": {
