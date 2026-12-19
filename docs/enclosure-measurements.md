@@ -77,13 +77,13 @@ Orientation: component side up, USB-C at the bottom.
 | Item | Typical | Measured |
 | --- | ---: | ---: |
 | PCB W × H × thickness | 18.0 × 23.5 × 1.0 | 18.0 × 23.5 × 1.0 |
-| USB-C receptacle width, height above PCB bottom, overhang past the edge | ~9.0 / ~3.3 / | 8.9 / 3.0 |
+| USB-C receptacle width, height above PCB bottom, overhang past the edge | ~9.0 / ~3.3 / | 8.9 / 3.0 / 1.0 |
 | USB-C center offset from the left edge | 9.0 | 9.0 |
 | BOOT button position X, Y, and height | 13.5 / 16.0 / 2.5 | measured from bottom left edge |
 | RESET button position X, Y, and height | 4.5 / 16.0 / 2.5  | measured from bottom left edge |
 | Tallest component height | 0.5 | LED |
 | Tallest component height on the back side | 1.0 | 5-led SMD IC |
-| Any mounting holes? (Assume none: castellated) | none | none |
+| Any mounting holes? (Assume none: castellated) | none | none (castellated pads on the left, right and top edges; the USB edge is clear) |
 
 ## DFRobot Gravity BMP581 (SEN0665?)
 
@@ -122,7 +122,7 @@ Orientation: component side up, USB-C at the bottom.
 | M2 heat-set insert: OD, length, and the recommended hole diameter | 3.2 x 6 x 3.0 |
 | M3 screws available (lengths, head type) | wide variety |
 | M2 screws available (lengths, head type) | wide variety |
-| USB-C cable plug body: width, thickness, overmold length (for the bottom cutout) | |
+| USB-C cable plug body: width, thickness, overmold length (for the bottom cutout) | not needed: the receptacle face is flush with the outer surface, so any plug seats against the case |
 | Silicone wire gauge (AWG) and outer diameter | 26 AWG, 1.4 mm OD |
 
 ## Fit-test coupon results (2026-12)

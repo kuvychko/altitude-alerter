@@ -67,9 +67,14 @@ static class Fit
         // RP2040: back-side parts, PCB, component side up to the buttons.
         yield return ("rp2040",
         [
-            new(L.RpLeft, L.RpBottom, r.PcbBackZ - 1.0, L.RpRight, L.RpTop, r.PcbBackZ),
+            new(L.RpLeft, L.RpBottom, r.PcbBackZ - r.BackPartsH, L.RpRight, L.RpTop, r.PcbBackZ),
             new(L.RpLeft, L.RpBottom, r.PcbBackZ, L.RpRight, L.RpTop, r.PcbBackZ + r.T),
-            new(L.RpLeft + 0.5, L.RpBottom, r.PcbBackZ + r.T, L.RpRight - 0.5, L.RpTop - 0.5, r.PcbBackZ + r.ButtonH),
+            // Component side: low parts only in the strip under the finger, full height beyond it.
+            new(L.RpLeft + 0.5, L.UsbBackY, r.PcbBackZ + r.T, L.RpRight - 0.5, L.UsbBackY + r.FingerGap + r.FingerT + 0.3, r.PcbBackZ + r.T + r.UsbBackPartsH),
+            new(L.RpLeft + 0.5, L.UsbBackY + r.FingerGap + r.FingerT + 0.3, r.PcbBackZ + r.T, L.RpRight - 0.5, L.RpTop - 0.5, r.PcbBackZ + r.ButtonH),
+            // USB-C shell (stadium) as a cross of two boxes that stays inside the rounded ends.
+            new(r.CenterX - (r.UsbW - r.UsbShellH) / 2, L.RpBottom - r.UsbOverhang, L.UsbZ0, r.CenterX + (r.UsbW - r.UsbShellH) / 2, L.RpBottom - r.UsbOverhang + r.UsbLength, L.UsbZ1),
+            new(r.CenterX - r.UsbW / 2, L.RpBottom - r.UsbOverhang, L.UsbZ0 + 1.0, r.CenterX + r.UsbW / 2, L.RpBottom - r.UsbOverhang + r.UsbLength, L.UsbZ1 - 1.0),
         ], []);
 
         // Piezo: board hanging under the transducer, transducer touching the top wall (box approximation).

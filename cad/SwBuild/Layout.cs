@@ -33,7 +33,7 @@ sealed class Layout
     public readonly double TransducerX;
 
     // RP2040
-    public readonly double RpLeft, RpRight, RpBottom, RpTop;
+    public readonly double RpLeft, RpRight, RpBottom, RpTop, UsbZ0, UsbZ1, UsbBackY;
     public readonly (double X, double Y) Boot;
 
     public Layout(Params p)
@@ -81,10 +81,13 @@ sealed class Layout
         double bx = InHalfW - innerR, by = InHalfH - innerR;
         CornerBosses = [(-bx, -by), (bx, -by), (-bx, by), (bx, by)];
 
-        // RP2040: USB edge on the bottom wall, left of centre to leave the right half for the sensor bay.
+        // RP2040: left of centre to leave the right half for the sensor bay. The USB-C receptacle's
+        // face is flush with the outer bottom surface, so the board edge reaches into the bottom wall.
         var r = p.Rp2040;
         RpLeft = r.CenterX - r.W / 2; RpRight = r.CenterX + r.W / 2;
-        RpBottom = -InHalfH; RpTop = RpBottom + r.H;
+        RpBottom = -HalfH + r.UsbOverhang - r.UsbProud; RpTop = RpBottom + r.H;
+        UsbZ0 = r.PcbBackZ + r.UsbTop - r.UsbShellH; UsbZ1 = r.PcbBackZ + r.UsbTop;
+        UsbBackY = RpBottom - r.UsbOverhang + r.UsbLength;
         // Component side faces the lid (+Z), so seen from the back X is mirrored: board-left is model +X.
         Boot = (RpRight - r.BootX, RpBottom + r.BootY);
 
@@ -107,6 +110,9 @@ sealed class Layout
         Require(KnobX + PocketOutW / 2 < InHalfW, "encoder pocket hits the side wall");
         var s = P.Sensors;
         Require(RpRight + 0.5 < s.BayX0, "RP2040 overlaps the sensor bay");
+        var rp = P.Rp2040;
+        Require(RpBottom - rp.EdgeSlotClearance - (-HalfH) >= 0.6, "RP2040 edge slot leaves less than 0.6 mm of bottom wall");
+        Require(RpBottom < -InHalfH, "RP2040 edge does not reach the wall slot");
         Require(s.BayX1 < KnobX - P.Encoder.BodyW / 2 - 1.0, "sensor bay too close to the right encoder");
         Require(s.BayX1 - s.BayX0 - 2 * s.BayWall >= s.Bmp581.W + 0.4, "BMP581 does not fit in the sensor bay");
         Require(2 * (s.BayY - s.BayWall) >= s.Bmp581.H + s.Bmp280.H + 1.0, "BMP581 + BMP280 do not fit in the bay height");

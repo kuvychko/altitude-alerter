@@ -5,7 +5,7 @@ namespace SwBuild;
 /// <summary>
 /// Rear lid, modelled in the assembly frame (Z from LidInZ to LidOutZ) and printed outer face
 /// down, so all inner features grow toward the bed-opposite side. Carries the locating lip, lid
-/// screws, the RP2040 BOOT access tube and retaining finger, and the walled sensor bay with vents.
+/// screws, the RP2040 BOOT access tube and USB-retaining finger, and the walled sensor bay with vents.
 /// </summary>
 static class Lid
 {
@@ -58,11 +58,14 @@ static class Lid
                 OnInner(sk => sk.Circle(L.Boot.X, L.Boot.Y, zi, r.BootTubeOd));
                 Sw.Extrude(doc, tubeLen);
 
-                // Finger that captures the RP2040's top edge (groove cut below).
-                double fy0 = L.RpTop + 0.1, fy1 = fy0 + r.FingerT;
-                double fingerTipZ = r.PcbBackZ - 1.5;
-                OnInner(sk => sk.Rect(r.CenterX - r.FingerW / 2, fy0, zi, r.CenterX + r.FingerW / 2, fy1, zi));
-                Sw.Extrude(doc, zi - fingerTipZ);
+                // Finger pushing the USB receptacle's back end into the bottom wall (the board's other
+                // three edges carry solder pads), with a lip over the receptacle top against lifting.
+                double fx0 = r.CenterX - r.FingerW / 2, fx1 = r.CenterX + r.FingerW / 2;
+                double fy0 = L.UsbBackY + r.FingerGap, fy1 = fy0 + r.FingerT;
+                OnInner(sk => sk.Rect(fx0, L.UsbBackY - r.FingerLip, zi, fx1, fy1, zi));
+                Sw.Extrude(doc, zi - (L.UsbZ1 + r.FingerGap));
+                OnInner(sk => sk.Rect(fx0, fy0, zi, fx1, fy1, zi));
+                Sw.Extrude(doc, zi - (r.PcbBackZ + r.T + r.UsbBackPartsH + 0.2));
                 Sw.Log("RP2040 tube and finger");
 
                 // Sensor bay walls.
@@ -103,11 +106,6 @@ static class Lid
                 if (csk.Count != 4) throw new InvalidOperationException($"Expected 4 lid screw edges, found {csk.Count}.");
                 Sw.SelectEntities(doc, csk, mark: 1);
                 Sw.Chamfer(doc, (c.M3CountersinkD - c.M3ClearanceD) / 2);
-
-                // Groove in the finger's front-facing (-Y) face for the RP2040 edge.
-                Sw.SketchOn(app, doc, Sw.NY, -fy0, sk =>
-                    sk.Rect(r.CenterX - r.FingerW / 2, fy0, r.PcbBackZ - 0.1, r.CenterX + r.FingerW / 2, fy0, r.PcbBackZ + r.T + 0.1));
-                Sw.Cut(doc, r.GrooveDepth);
 
                 // M2 insert holes in the sensor standoffs.
                 double standoffTip = zi - standoffLen;

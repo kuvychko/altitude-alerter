@@ -137,12 +137,25 @@ static class Front
                 Sw.Cut(doc, wall + 0.5);
                 Sw.Log("piezo grille");
 
-                // USB-C opening in the bottom wall.
+                // USB-C: stadium opening through the bottom wall, sized to the receptacle shell (its face
+                // is flush with the outside), cut as a rectangle plus two end circles.
+                double uz = (L.UsbZ0 + L.UsbZ1) / 2, uh = r.UsbShellH + 2 * r.UsbClearance;
+                double ustraight = r.UsbW + 2 * r.UsbClearance - uh;
                 Sw.SketchOn(app, doc, Sw.NY, L.HalfH, s =>
-                    s.Rect(r.CenterX - r.UsbCutoutW / 2, -L.HalfH, r.UsbCutoutCenterZ - r.UsbCutoutH / 2,
-                           r.CenterX + r.UsbCutoutW / 2, -L.HalfH, r.UsbCutoutCenterZ + r.UsbCutoutH / 2));
-                Sw.Cut(doc, wall + 0.5);
-                Sw.Log("USB opening");
+                    s.Rect(r.CenterX - ustraight / 2, -L.HalfH, uz - uh / 2, r.CenterX + ustraight / 2, -L.HalfH, uz + uh / 2));
+                Sw.Cut(doc, wall + 0.1);
+                Sw.SketchOn(app, doc, Sw.NY, L.HalfH, s =>
+                {
+                    s.Circle(r.CenterX - ustraight / 2, -L.HalfH, uz, uh);
+                    s.Circle(r.CenterX + ustraight / 2, -L.HalfH, uz, uh);
+                });
+                Sw.Cut(doc, wall + 0.1);
+                // Slot in the inside of the bottom wall for the board edge (PCB plus back-side parts).
+                double sc = r.EdgeSlotClearance;
+                Sw.SketchOn(app, doc, Sw.PY, -L.InHalfH, s =>
+                    s.Rect(L.RpLeft - sc, -L.InHalfH, r.PcbBackZ - r.BackPartsH - sc, L.RpRight + sc, -L.InHalfH, r.PcbBackZ + r.T + sc));
+                Sw.Cut(doc, L.RpBottom - sc - (-L.InHalfH) < 0 ? (-L.InHalfH) - (L.RpBottom - sc) : 0.01);
+                Sw.Log("USB opening and board edge slot");
 
                 doc.ForceRebuild3(false);
             }

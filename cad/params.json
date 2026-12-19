@@ -72,13 +72,16 @@
   },
 
   "rp2040": {
-    "_comment": "Mounted parallel to the front, component side facing the lid, USB-C through the bottom wall. Button X/Y measured component side up, USB at bottom, from lower-left.",
+    "_comment": "Mounted parallel to the front, component side facing the lid, USB-C through the bottom wall. Castellated pads on the left, right and top edges. Button X/Y measured component side up, USB at bottom, from lower-left.",
     "w": 18.0, "h": 23.5, "t": 1.0, "centerX": -12.0,
     "buttonH": 2.5, "bootX": 13.5, "bootY": 16.0,
     "pcbBackZ": 18.0,
-    "usbCutoutW": 11.5, "usbCutoutH": 6.5, "usbCutoutCenterZ": 20.0,
+    "_usb": "Receptacle face flush with the outer bottom surface (usbProud 0): it overhangs the board edge by usbOverhang, so the board edge sits in a slot in the bottom wall and the receptacle is captured in a stadium opening. usbTop is measured above the PCB back face; usbShellH and usbLength are USB-C nominal, not measured.",
+    "usbW": 8.9, "usbTop": 3.0, "usbShellH": 3.26, "usbOverhang": 1.0, "usbLength": 7.3, "usbProud": 0.0,
+    "usbClearance": 0.15, "backPartsH": 1.0, "edgeSlotClearance": 0.2,
     "bootHoleD": 2.5, "bootTubeOd": 5.0, "bootTubeGap": 0.5,
-    "fingerW": 8.0, "fingerT": 2.8, "grooveDepth": 1.0
+    "_finger": "Lid finger pressing on the back end of the USB receptacle (pads run along the other three edges), with a lip over the receptacle top. usbBackPartsH is the tallest part allowed in the strip under it (assumed, to be checked).",
+    "fingerW": 8.0, "fingerT": 2.8, "fingerLip": 1.5, "fingerGap": 0.1, "usbBackPartsH": 0.6
   },
 
   "piezo": {
