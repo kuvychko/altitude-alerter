@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 1200" font-family="Arial, Helvetica, sans-serif">
+<rect width="1640" height="1200" fill="#fff"/>
+<text x="30" y="38" font-size="24" text-anchor="start" font-weight="bold" fill="#111">Altitude Alerter: pads and wires</text>
+<text x="30" y="62" font-size="15" text-anchor="start" font-weight="bold" fill="#b00">EXPERIMENTAL BENCH PROTOTYPE - NOT FOR FLIGHT USE</text>
+<text x="30" y="84" font-size="13" text-anchor="start" font-weight="normal" fill="#111">Match the printed pad NAME on your board, not only its position. Boards are not to the same scale. Generated from wiring/wires.csv.</text>
+<rect x="560" y="370" width="280" height="370" rx="6" fill="#e3ecf5" stroke="#345" stroke-width="2"/>
+<text x="560" y="340" font-size="17" text-anchor="start" font-weight="bold" fill="#111"></text>
+<text x="560" y="358" font-size="12" text-anchor="start" font-weight="normal" fill="#444"></text>
+<rect x="635" y="660" width="130" height="92" rx="8" fill="#bbb" stroke="#333"/>
+<text x="700" y="710" font-size="14" text-anchor="middle" font-weight="bold" fill="#111">USB-C</text>
+<text x="700" y="520" font-size="17" text-anchor="middle" font-weight="bold" fill="#111">RP2040-Zero (U1)</text>
+<text x="700" y="542" font-size="12" text-anchor="middle" font-weight="normal" fill="#111">component side up, USB down</text>
+<text x="700" y="560" font-size="12" text-anchor="middle" font-weight="normal" fill="#111">= view with the lid off</text>
+<circle cx="570" cy="410" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="584" y="414" font-size="12" text-anchor="start" font-weight="bold" fill="#111">GP8</text>
+<text x="556" y="414" font-size="13" text-anchor="end" font-weight="normal" fill="#888">not connected</text>
+<circle cx="570" cy="446" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="584" y="450" font-size="12" text-anchor="start" font-weight="bold" fill="#111">GP7</text>
+<polyline points="570,446 524,446" fill="none" stroke="#444" stroke-width="8"/><polyline points="570,446 524,446" fill="none" stroke="#f5c800" stroke-width="5.5"/>
+<text x="516" y="450" font-size="13" text-anchor="end" font-weight="normal" fill="#111">W11 yellow to Piezo I/O</text>
+<circle cx="570" cy="482" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="584" y="486" font-size="12" text-anchor="start" font-weight="bold" fill="#111">GP6</text>
+<polyline points="570,482 524,482" fill="none" stroke="#444" stroke-width="8"/><polyline points="570,482 524,482" fill="none" stroke="#195ad7" stroke-width="5.5"/>
+<text x="516" y="486" font-size="13" text-anchor="end" font-weight="normal" fill="#111">W10 blue to Right encoder pin 1</text>
+<circle cx="570" cy="518" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="584" y="522" font-size="12" text-anchor="start" font-weight="bold" fill="#111">GP5</text>
+<polyline points="570,518 524,518" fill="none" stroke="#444" stroke-width="8"/><polyline points="570,518 524,518" fill="none" stroke="#0f913c" stroke-width="5.5"/>
+<text x="516" y="522" font-size="13" text-anchor="end" font-weight="normal" fill="#111">W09 green to Right encoder B</text>
+<circle cx="570" cy="554" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="584" y="558" font-size="12" text-anchor="start" font-weight="bold" fill="#111">GP4</text>
+<polyline points="570,554 524,554" fill="none" stroke="#444" stroke-width="8"/><polyline points="570,554 524,554" fill="none" stroke="#f5c800" stroke-width="5.5"/>
+<text x="516" y="558" font-size="13" text-anchor="end" font-weight="normal" fill="#111">W08 yellow to Right encoder A</text>
+<circle cx="570" cy="590" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="584" y="594" font-size="12" text-anchor="start" font-weight="bold" fill="#111">GP3</text>
+<polyline points="570,590 524,590" fill="none" stroke="#444" stroke-width="8"/><polyline points="570,590 524,590" fill="none" stroke="#195ad7" stroke-width="5.5"/>
+<text x="516" y="594" font-size="13" text-anchor="end" font-weight="normal" fill="#111">W07 blue to BMP280 SCL</text>
+<circle cx="570" cy="626" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="584" y="630" font-size="12" text-anchor="start" font-weight="bold" fill="#111">GP2</text>
+<polyline points="570,626 524,626" fill="none" stroke="#444" stroke-width="8"/><polyline points="570,626 524,626" fill="none" stroke="#0f913c" stroke-width="5.5"/>
+<text x="516" y="630" font-size="13" text-anchor="end" font-weight="normal" fill="#111">W06 green to BMP280 SDA</text>
+<circle cx="570" cy="662" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="584" y="666" font-size="12" text-anchor="start" font-weight="bold" fill="#111">GP1</text>
+<polyline points="570,662 524,662" fill="none" stroke="#444" stroke-width="8"/><polyline points="570,662 524,662" fill="none" stroke="#195ad7" stroke-width="5.5"/>
+<text x="516" y="666" font-size="13" text-anchor="end" font-weight="normal" fill="#111">W05 blue to BMP581 C/R</text>
+<circle cx="570" cy="698" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="584" y="702" font-size="12" text-anchor="start" font-weight="bold" fill="#111">GP0</text>
+<polyline points="570,698 524,698" fill="none" stroke="#444" stroke-width="8"/><polyline points="570,698 524,698" fill="none" stroke="#0f913c" stroke-width="5.5"/>
+<text x="516" y="702" font-size="13" text-anchor="end" font-weight="normal" fill="#111">W04 green to BMP581 D/T</text>
+<circle cx="830" cy="410" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="816" y="414" font-size="12" text-anchor="end" font-weight="bold" fill="#111">GP14</text>
+<polyline points="830,410 876,410" fill="none" stroke="#444" stroke-width="8"/><polyline points="830,410 876,410" fill="none" stroke="#f5c800" stroke-width="5.5"/>
+<text x="884" y="414" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W17 yellow to TFT RESET</text>
+<circle cx="830" cy="446" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="816" y="450" font-size="12" text-anchor="end" font-weight="bold" fill="#111">GP15</text>
+<polyline points="830,446 876,446" fill="none" stroke="#444" stroke-width="8"/><polyline points="830,446 876,446" fill="none" stroke="#0f913c" stroke-width="5.5"/>
+<text x="884" y="450" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W18 green to TFT LED</text>
+<circle cx="830" cy="482" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="816" y="486" font-size="12" text-anchor="end" font-weight="bold" fill="#111">GP26</text>
+<polyline points="830,482 876,482" fill="none" stroke="#444" stroke-width="8"/><polyline points="830,482 876,482" fill="none" stroke="#f5c800" stroke-width="5.5"/>
+<text x="884" y="486" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W19 yellow to Left encoder A</text>
+<circle cx="830" cy="518" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="816" y="522" font-size="12" text-anchor="end" font-weight="bold" fill="#111">GP27</text>
+<polyline points="830,518 876,518" fill="none" stroke="#444" stroke-width="8"/><polyline points="830,518 876,518" fill="none" stroke="#0f913c" stroke-width="5.5"/>
+<text x="884" y="522" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W20 green to Left encoder B</text>
+<circle cx="830" cy="554" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="816" y="558" font-size="12" text-anchor="end" font-weight="bold" fill="#111">GP28</text>
+<polyline points="830,554 876,554" fill="none" stroke="#444" stroke-width="8"/><polyline points="830,554 876,554" fill="none" stroke="#195ad7" stroke-width="5.5"/>
+<text x="884" y="558" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W21 blue to Left encoder pin 1</text>
+<circle cx="830" cy="590" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="816" y="594" font-size="12" text-anchor="end" font-weight="bold" fill="#111">GP29</text>
+<text x="844" y="594" font-size="13" text-anchor="start" font-weight="normal" fill="#888">not connected</text>
+<circle cx="830" cy="626" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="816" y="630" font-size="12" text-anchor="end" font-weight="bold" fill="#111">3V3</text>
+<polyline points="830,626 876,626" fill="none" stroke="#444" stroke-width="8"/><polyline points="830,626 876,626" fill="none" stroke="#d71919" stroke-width="5.5"/>
+<text x="884" y="630" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W03 red to splice 3V3</text>
+<circle cx="830" cy="662" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="816" y="666" font-size="12" text-anchor="end" font-weight="bold" fill="#111">GND</text>
+<polyline points="830,662 876,662" fill="none" stroke="#444" stroke-width="8"/><polyline points="830,662 876,662" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="884" y="666" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W01 black to splice GND-1</text>
+<circle cx="830" cy="698" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="816" y="702" font-size="12" text-anchor="end" font-weight="bold" fill="#111">5V</text>
+<polyline points="830,698 876,698" fill="none" stroke="#444" stroke-width="8"/><polyline points="830,698 876,698" fill="none" stroke="#fff" stroke-width="5.5"/>
+<text x="884" y="702" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W22 white to TFT VCC</text>
+<circle cx="628" cy="380" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="628" y="404" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">GP9</text>
+<polyline points="628,380 628,334" fill="none" stroke="#444" stroke-width="8"/><polyline points="628,380 628,334" fill="none" stroke="#195ad7" stroke-width="5.5"/>
+<text x="632" y="326" font-size="13" text-anchor="start" font-weight="normal" fill="#111" transform="rotate(-90 632 326)">W12 blue to TFT DC</text>
+<circle cx="664" cy="380" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="664" y="404" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">GP10</text>
+<polyline points="664,380 664,334" fill="none" stroke="#444" stroke-width="8"/><polyline points="664,380 664,334" fill="none" stroke="#f5c800" stroke-width="5.5"/>
+<text x="668" y="326" font-size="13" text-anchor="start" font-weight="normal" fill="#111" transform="rotate(-90 668 326)">W13 yellow to TFT SCK</text>
+<circle cx="700" cy="380" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="700" y="404" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">GP11</text>
+<polyline points="700,380 700,334" fill="none" stroke="#444" stroke-width="8"/><polyline points="700,380 700,334" fill="none" stroke="#0f913c" stroke-width="5.5"/>
+<text x="704" y="326" font-size="13" text-anchor="start" font-weight="normal" fill="#111" transform="rotate(-90 704 326)">W14 green to TFT MOSI</text>
+<circle cx="736" cy="380" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="736" y="404" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">GP12</text>
+<polyline points="736,380 736,334" fill="none" stroke="#444" stroke-width="8"/><polyline points="736,380 736,334" fill="none" stroke="#195ad7" stroke-width="5.5"/>
+<text x="740" y="326" font-size="13" text-anchor="start" font-weight="normal" fill="#111" transform="rotate(-90 740 326)">W15 blue to TFT MISO</text>
+<circle cx="772" cy="380" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="772" y="404" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">GP13</text>
+<polyline points="772,380 772,334" fill="none" stroke="#444" stroke-width="8"/><polyline points="772,380 772,334" fill="none" stroke="#0f913c" stroke-width="5.5"/>
+<text x="776" y="326" font-size="13" text-anchor="start" font-weight="normal" fill="#111" transform="rotate(-90 776 326)">W16 green to TFT CS</text>
+<rect x="1230" y="150" width="110" height="430" rx="6" fill="#e3ecf5" stroke="#345" stroke-width="2"/>
+<text x="1230" y="120" font-size="17" text-anchor="start" font-weight="bold" fill="#111">TFT header (DS1)</text>
+<text x="1230" y="138" font-size="12" text-anchor="start" font-weight="normal" fill="#444">14 pins; find VCC on the silkscreen</text>
+<circle cx="1328" cy="170" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="1314" y="174" font-size="12" text-anchor="end" font-weight="bold" fill="#111">VCC</text>
+<polyline points="1328,170 1374,170" fill="none" stroke="#444" stroke-width="8"/><polyline points="1328,170 1374,170" fill="none" stroke="#fff" stroke-width="5.5"/>
+<text x="1382" y="174" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W22 white to RP2040 5V</text>
+<circle cx="1328" cy="200" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="1314" y="204" font-size="12" text-anchor="end" font-weight="bold" fill="#111">GND</text>
+<polyline points="1328,200 1374,200" fill="none" stroke="#444" stroke-width="8"/><polyline points="1328,200 1374,200" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="1382" y="204" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W23 black to splice GND-1</text>
+<circle cx="1328" cy="230" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="1314" y="234" font-size="12" text-anchor="end" font-weight="bold" fill="#111">CS</text>
+<polyline points="1328,230 1374,230" fill="none" stroke="#444" stroke-width="8"/><polyline points="1328,230 1374,230" fill="none" stroke="#0f913c" stroke-width="5.5"/>
+<text x="1382" y="234" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W16 green to RP2040 GP13</text>
+<circle cx="1328" cy="260" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="1314" y="264" font-size="12" text-anchor="end" font-weight="bold" fill="#111">RESET</text>
+<polyline points="1328,260 1374,260" fill="none" stroke="#444" stroke-width="8"/><polyline points="1328,260 1374,260" fill="none" stroke="#f5c800" stroke-width="5.5"/>
+<text x="1382" y="264" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W17 yellow to RP2040 GP14</text>
+<circle cx="1328" cy="290" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="1314" y="294" font-size="12" text-anchor="end" font-weight="bold" fill="#111">DC</text>
+<polyline points="1328,290 1374,290" fill="none" stroke="#444" stroke-width="8"/><polyline points="1328,290 1374,290" fill="none" stroke="#195ad7" stroke-width="5.5"/>
+<text x="1382" y="294" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W12 blue to RP2040 GP9</text>
+<circle cx="1328" cy="320" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="1314" y="324" font-size="12" text-anchor="end" font-weight="bold" fill="#111">MOSI</text>
+<polyline points="1328,320 1374,320" fill="none" stroke="#444" stroke-width="8"/><polyline points="1328,320 1374,320" fill="none" stroke="#0f913c" stroke-width="5.5"/>
+<text x="1382" y="324" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W14 green to RP2040 GP11</text>
+<circle cx="1328" cy="350" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="1314" y="354" font-size="12" text-anchor="end" font-weight="bold" fill="#111">SCK</text>
+<polyline points="1328,350 1374,350" fill="none" stroke="#444" stroke-width="8"/><polyline points="1328,350 1374,350" fill="none" stroke="#f5c800" stroke-width="5.5"/>
+<text x="1382" y="354" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W13 yellow to RP2040 GP10</text>
+<circle cx="1328" cy="380" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="1314" y="384" font-size="12" text-anchor="end" font-weight="bold" fill="#111">LED</text>
+<polyline points="1328,380 1374,380" fill="none" stroke="#444" stroke-width="8"/><polyline points="1328,380 1374,380" fill="none" stroke="#0f913c" stroke-width="5.5"/>
+<text x="1382" y="384" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W18 green to RP2040 GP15</text>
+<circle cx="1328" cy="410" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="1314" y="414" font-size="12" text-anchor="end" font-weight="bold" fill="#111">MISO</text>
+<polyline points="1328,410 1374,410" fill="none" stroke="#444" stroke-width="8"/><polyline points="1328,410 1374,410" fill="none" stroke="#195ad7" stroke-width="5.5"/>
+<text x="1382" y="414" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W15 blue to RP2040 GP12</text>
+<circle cx="1328" cy="440" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="1314" y="444" font-size="12" text-anchor="end" font-weight="bold" fill="#111">T_CLK</text>
+<text x="1342" y="444" font-size="13" text-anchor="start" font-weight="normal" fill="#888">not connected</text>
+<circle cx="1328" cy="470" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="1314" y="474" font-size="12" text-anchor="end" font-weight="bold" fill="#111">T_CS</text>
+<text x="1342" y="474" font-size="13" text-anchor="start" font-weight="normal" fill="#888">not connected</text>
+<circle cx="1328" cy="500" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="1314" y="504" font-size="12" text-anchor="end" font-weight="bold" fill="#111">T_DIN</text>
+<text x="1342" y="504" font-size="13" text-anchor="start" font-weight="normal" fill="#888">not connected</text>
+<circle cx="1328" cy="530" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="1314" y="534" font-size="12" text-anchor="end" font-weight="bold" fill="#111">T_DO</text>
+<text x="1342" y="534" font-size="13" text-anchor="start" font-weight="normal" fill="#888">not connected</text>
+<circle cx="1328" cy="560" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="1314" y="564" font-size="12" text-anchor="end" font-weight="bold" fill="#111">T_IRQ</text>
+<text x="1342" y="564" font-size="13" text-anchor="start" font-weight="normal" fill="#888">not connected</text>
+<rect x="240" y="890" width="175" height="188" rx="6" fill="#e3ecf5" stroke="#345" stroke-width="2"/>
+<text x="240" y="818" font-size="17" text-anchor="start" font-weight="bold" fill="#111">RIGHT encoder (ENC2)</text>
+<text x="240" y="836" font-size="12" text-anchor="start" font-weight="normal" fill="#444">REAR view (solder side), switch pins up</text>
+<text x="355" y="1000" font-size="12" text-anchor="middle" font-weight="normal" fill="#666">rear</text>
+<polyline points="327,1066 327,1030 268,1030 268,902 292,902" fill="none" stroke="#444" stroke-width="8"/><polyline points="327,1066 327,1030 268,1030 268,902 292,902" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="278" y="970" font-size="12" text-anchor="start" font-weight="normal" fill="#111">J02 black</text>
+<circle cx="292" cy="902" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="292" y="926" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">2</text>
+<circle cx="362" cy="902" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="362" y="926" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">1</text>
+<polyline points="362,902 408,902" fill="none" stroke="#444" stroke-width="8"/><polyline points="362,902 408,902" fill="none" stroke="#195ad7" stroke-width="5.5"/>
+<text x="416" y="906" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W10 blue to RP2040 GP6</text>
+<circle cx="292" cy="1066" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="292" y="1052" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">B</text>
+<polyline points="292,1066 246,1066" fill="none" stroke="#444" stroke-width="8"/><polyline points="292,1066 246,1066" fill="none" stroke="#0f913c" stroke-width="5.5"/>
+<text x="238" y="1070" font-size="13" text-anchor="end" font-weight="normal" fill="#111">W09 green to RP2040 GP5</text>
+<circle cx="362" cy="1066" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="362" y="1052" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">A</text>
+<polyline points="362,1066 408,1066" fill="none" stroke="#444" stroke-width="8"/><polyline points="362,1066 408,1066" fill="none" stroke="#f5c800" stroke-width="5.5"/>
+<text x="416" y="1070" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W08 yellow to RP2040 GP4</text>
+<circle cx="327" cy="1066" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="341" y="1052" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">C</text>
+<polyline points="327,1066 327,1108" fill="none" stroke="#444" stroke-width="8"/><polyline points="327,1066 327,1108" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="327" y="1126" font-size="13" text-anchor="middle" font-weight="normal" fill="#111">W28 black to splice GND-2; jumper to 2</text>
+<rect x="830" y="890" width="175" height="188" rx="6" fill="#e3ecf5" stroke="#345" stroke-width="2"/>
+<text x="830" y="818" font-size="17" text-anchor="start" font-weight="bold" fill="#111">LEFT encoder (ENC1)</text>
+<text x="830" y="836" font-size="12" text-anchor="start" font-weight="normal" fill="#444">REAR view (solder side), switch pins up</text>
+<text x="945" y="1000" font-size="12" text-anchor="middle" font-weight="normal" fill="#666">rear</text>
+<polyline points="917,1066 917,1030 858,1030 858,902 882,902" fill="none" stroke="#444" stroke-width="8"/><polyline points="917,1066 917,1030 858,1030 858,902 882,902" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="868" y="970" font-size="12" text-anchor="start" font-weight="normal" fill="#111">J01 black</text>
+<circle cx="882" cy="902" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="882" y="926" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">2</text>
+<circle cx="952" cy="902" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="952" y="926" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">1</text>
+<polyline points="952,902 998,902" fill="none" stroke="#444" stroke-width="8"/><polyline points="952,902 998,902" fill="none" stroke="#195ad7" stroke-width="5.5"/>
+<text x="1006" y="906" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W21 blue to RP2040 GP28</text>
+<circle cx="882" cy="1066" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="882" y="1052" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">B</text>
+<polyline points="882,1066 836,1066" fill="none" stroke="#444" stroke-width="8"/><polyline points="882,1066 836,1066" fill="none" stroke="#0f913c" stroke-width="5.5"/>
+<text x="828" y="1070" font-size="13" text-anchor="end" font-weight="normal" fill="#111">W20 green to RP2040 GP27</text>
+<circle cx="952" cy="1066" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="952" y="1052" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">A</text>
+<polyline points="952,1066 998,1066" fill="none" stroke="#444" stroke-width="8"/><polyline points="952,1066 998,1066" fill="none" stroke="#f5c800" stroke-width="5.5"/>
+<text x="1006" y="1070" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W19 yellow to RP2040 GP26</text>
+<circle cx="917" cy="1066" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="931" y="1052" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">C</text>
+<polyline points="917,1066 917,1108" fill="none" stroke="#444" stroke-width="8"/><polyline points="917,1066 917,1108" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="917" y="1126" font-size="13" text-anchor="middle" font-weight="normal" fill="#111">W27 black to splice GND-2; jumper to 2</text>
+<rect x="40" y="180" width="110" height="100" rx="6" fill="#e3ecf5" stroke="#345" stroke-width="2"/>
+<text x="40" y="150" font-size="17" text-anchor="start" font-weight="bold" fill="#111">Piezo (BZ1)</text>
+<text x="40" y="168" font-size="12" text-anchor="start" font-weight="normal" fill="#444">order may differ: check labels</text>
+<circle cx="138" cy="200" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="124" y="204" font-size="12" text-anchor="end" font-weight="bold" fill="#111">VCC</text>
+<polyline points="138,200 184,200" fill="none" stroke="#444" stroke-width="8"/><polyline points="138,200 184,200" fill="none" stroke="#d71919" stroke-width="5.5"/>
+<text x="192" y="204" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W31 red to splice 3V3</text>
+<circle cx="138" cy="230" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="124" y="234" font-size="12" text-anchor="end" font-weight="bold" fill="#111">I/O</text>
+<polyline points="138,230 184,230" fill="none" stroke="#444" stroke-width="8"/><polyline points="138,230 184,230" fill="none" stroke="#f5c800" stroke-width="5.5"/>
+<text x="192" y="234" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W11 yellow to RP2040 GP7</text>
+<circle cx="138" cy="260" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="124" y="264" font-size="12" text-anchor="end" font-weight="bold" fill="#111">GND</text>
+<polyline points="138,260 184,260" fill="none" stroke="#444" stroke-width="8"/><polyline points="138,260 184,260" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="192" y="264" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W24 black to splice GND-1</text>
+<rect x="40" y="370" width="110" height="190" rx="6" fill="#e3ecf5" stroke="#345" stroke-width="2"/>
+<text x="40" y="340" font-size="17" text-anchor="start" font-weight="bold" fill="#111">BMP280 (U3)</text>
+<text x="40" y="358" font-size="12" text-anchor="start" font-weight="normal" fill="#444">check labels</text>
+<circle cx="138" cy="390" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="124" y="394" font-size="12" text-anchor="end" font-weight="bold" fill="#111">VCC</text>
+<polyline points="138,390 184,390" fill="none" stroke="#444" stroke-width="8"/><polyline points="138,390 184,390" fill="none" stroke="#d71919" stroke-width="5.5"/>
+<text x="192" y="394" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W30 red to splice 3V3; J03 jumper to CSB</text>
+<circle cx="138" cy="420" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="124" y="424" font-size="12" text-anchor="end" font-weight="bold" fill="#111">GND</text>
+<polyline points="138,420 184,420" fill="none" stroke="#444" stroke-width="8"/><polyline points="138,420 184,420" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="192" y="424" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W26 black to splice GND-2; J04 jumper to SDO</text>
+<circle cx="138" cy="450" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="124" y="454" font-size="12" text-anchor="end" font-weight="bold" fill="#111">SCL</text>
+<polyline points="138,450 184,450" fill="none" stroke="#444" stroke-width="8"/><polyline points="138,450 184,450" fill="none" stroke="#195ad7" stroke-width="5.5"/>
+<text x="192" y="454" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W07 blue to RP2040 GP3</text>
+<circle cx="138" cy="480" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="124" y="484" font-size="12" text-anchor="end" font-weight="bold" fill="#111">SDA</text>
+<polyline points="138,480 184,480" fill="none" stroke="#444" stroke-width="8"/><polyline points="138,480 184,480" fill="none" stroke="#0f913c" stroke-width="5.5"/>
+<text x="192" y="484" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W06 green to RP2040 GP2</text>
+<circle cx="138" cy="510" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="124" y="514" font-size="12" text-anchor="end" font-weight="bold" fill="#111">CSB</text>
+<text x="152" y="514" font-size="13" text-anchor="start" font-weight="normal" fill="#111">J03 jumper to VCC</text>
+<circle cx="138" cy="540" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="124" y="544" font-size="12" text-anchor="end" font-weight="bold" fill="#111">SDO</text>
+<text x="152" y="544" font-size="13" text-anchor="start" font-weight="normal" fill="#111">J04 jumper to GND</text>
+<rect x="40" y="640" width="110" height="130" rx="6" fill="#e3ecf5" stroke="#345" stroke-width="2"/>
+<text x="40" y="610" font-size="17" text-anchor="start" font-weight="bold" fill="#111">BMP581 (U2)</text>
+<text x="40" y="628" font-size="12" text-anchor="start" font-weight="normal" fill="#444">Gravity cable; check labels</text>
+<circle cx="138" cy="660" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="124" y="664" font-size="12" text-anchor="end" font-weight="bold" fill="#111">D/T</text>
+<polyline points="138,660 184,660" fill="none" stroke="#444" stroke-width="8"/><polyline points="138,660 184,660" fill="none" stroke="#0f913c" stroke-width="5.5"/>
+<text x="192" y="664" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W04 green to RP2040 GP0</text>
+<circle cx="138" cy="690" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="124" y="694" font-size="12" text-anchor="end" font-weight="bold" fill="#111">C/R</text>
+<polyline points="138,690 184,690" fill="none" stroke="#444" stroke-width="8"/><polyline points="138,690 184,690" fill="none" stroke="#195ad7" stroke-width="5.5"/>
+<text x="192" y="694" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W05 blue to RP2040 GP1</text>
+<circle cx="138" cy="720" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="124" y="724" font-size="12" text-anchor="end" font-weight="bold" fill="#111">GND</text>
+<polyline points="138,720 184,720" fill="none" stroke="#444" stroke-width="8"/><polyline points="138,720 184,720" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="192" y="724" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W25 black to splice GND-2</text>
+<circle cx="138" cy="750" r="7" fill="#d9b44a" stroke="#333"/>
+<text x="124" y="754" font-size="12" text-anchor="end" font-weight="bold" fill="#111">VCC</text>
+<polyline points="138,750 184,750" fill="none" stroke="#444" stroke-width="8"/><polyline points="138,750 184,750" fill="none" stroke="#d71919" stroke-width="5.5"/>
+<text x="192" y="754" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W29 red to splice 3V3</text>
+<text x="1230" y="648" font-size="17" text-anchor="start" font-weight="bold" fill="#111">Splice GND-1 (S1)</text>
+<rect x="1230" y="660" width="26" height="112" rx="10" fill="#111" stroke="#444"/>
+<polyline points="1256,674 1300,674" fill="none" stroke="#444" stroke-width="8"/><polyline points="1256,674 1300,674" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="1308" y="678" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W01 to RP2040 GND</text>
+<polyline points="1256,702 1300,702" fill="none" stroke="#444" stroke-width="8"/><polyline points="1256,702 1300,702" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="1308" y="706" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W02 to splice GND-2</text>
+<polyline points="1256,730 1300,730" fill="none" stroke="#444" stroke-width="8"/><polyline points="1256,730 1300,730" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="1308" y="734" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W23 to TFT GND</text>
+<polyline points="1256,758 1300,758" fill="none" stroke="#444" stroke-width="8"/><polyline points="1256,758 1300,758" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="1308" y="762" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W24 to Piezo GND</text>
+<text x="1230" y="838" font-size="17" text-anchor="start" font-weight="bold" fill="#111">Splice GND-2 (S2)</text>
+<rect x="1230" y="850" width="26" height="140" rx="10" fill="#111" stroke="#444"/>
+<polyline points="1256,864 1300,864" fill="none" stroke="#444" stroke-width="8"/><polyline points="1256,864 1300,864" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="1308" y="868" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W02 to splice GND-1</text>
+<polyline points="1256,892 1300,892" fill="none" stroke="#444" stroke-width="8"/><polyline points="1256,892 1300,892" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="1308" y="896" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W25 to BMP581 GND</text>
+<polyline points="1256,920 1300,920" fill="none" stroke="#444" stroke-width="8"/><polyline points="1256,920 1300,920" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="1308" y="924" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W26 to BMP280 GND</text>
+<polyline points="1256,948 1300,948" fill="none" stroke="#444" stroke-width="8"/><polyline points="1256,948 1300,948" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="1308" y="952" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W27 to Left encoder C</text>
+<polyline points="1256,976 1300,976" fill="none" stroke="#444" stroke-width="8"/><polyline points="1256,976 1300,976" fill="none" stroke="#111" stroke-width="5.5"/>
+<text x="1308" y="980" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W28 to Right encoder C</text>
+<text x="1230" y="1028" font-size="17" text-anchor="start" font-weight="bold" fill="#111">Splice 3V3 (S3)</text>
+<rect x="1230" y="1040" width="26" height="112" rx="10" fill="#d71919" stroke="#444"/>
+<polyline points="1256,1054 1300,1054" fill="none" stroke="#444" stroke-width="8"/><polyline points="1256,1054 1300,1054" fill="none" stroke="#d71919" stroke-width="5.5"/>
+<text x="1308" y="1058" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W03 to RP2040 3V3</text>
+<polyline points="1256,1082 1300,1082" fill="none" stroke="#444" stroke-width="8"/><polyline points="1256,1082 1300,1082" fill="none" stroke="#d71919" stroke-width="5.5"/>
+<text x="1308" y="1086" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W29 to BMP581 VCC</text>
+<polyline points="1256,1110 1300,1110" fill="none" stroke="#444" stroke-width="8"/><polyline points="1256,1110 1300,1110" fill="none" stroke="#d71919" stroke-width="5.5"/>
+<text x="1308" y="1114" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W30 to BMP280 VCC</text>
+<polyline points="1256,1138 1300,1138" fill="none" stroke="#444" stroke-width="8"/><polyline points="1256,1138 1300,1138" fill="none" stroke="#d71919" stroke-width="5.5"/>
+<text x="1308" y="1142" font-size="13" text-anchor="start" font-weight="normal" fill="#111">W31 to Piezo VCC</text>
+</svg>

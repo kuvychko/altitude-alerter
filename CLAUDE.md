@@ -23,9 +23,10 @@ This repository is public.
 | --- | --- |
 | `docs/` | Spec, measurements, bench results |
 | `cad/` | Enclosure: `SwBuild/` generator (C#), `params.json`, exports in `out/` (CERN-OHL-P-2.0) |
+| `wiring/` | `wires.csv` (source of truth for wiring) and the KiCad project, PDF and pad picture generated from it |
 | `core/` | Portable C++ logic. No Arduino headers, so it builds and runs on the desktop against traces |
 | `firmware/` | Arduino-core RP2040 device code: drivers and glue only |
-| `tools/` | Python (run with `uv`) capture and analysis tools |
+| `tools/` | Python (run with `uv`): `wiring.py` generator and checker, capture and analysis tools |
 | `tests/traces/` | Synthetic input traces |
 
 Licenses: MIT for everything except `cad/`, which is CERN-OHL-P-2.0.
@@ -54,8 +55,16 @@ Licenses: MIT for everything except `cad/`, which is CERN-OHL-P-2.0.
 - Design rules: FDM printing, two-piece clamshell, M3 heat-set brass inserts for the shell and M2 inserts for internal modules, point-to-point silicone wiring (no carrier PCB), and 0.2–0.3 mm clearance fits. Part dimensions come from caliper measurements in `docs/enclosure-measurements.md`, not from listings alone.
 - Layout: TFT centered, an encoder on each side, the piezo grille on the top face, the RP2040-Zero USB-C port on the bottom face, and a vented sensor bay kept away from heat sources and the piezo.
 
+## Wiring
+
+- Edit `wiring/wires.csv`, then run `build`. Never edit the generated schematic, `pads.svg`, or the table in `docs/wiring.md` by hand; `check` fails on hand edits. Symbol pads and drawing lanes live in `tools/wiring.py`.
+- Pin changes start in the spec's pin plan. `check` compares the two.
+- Colors: red 3.3 V, white 5 V, black GND; blue, yellow and green for signals only.
+
 ## Commands
 
+- Regenerate the wiring outputs (needs KiCad 10): `uv run tools/wiring.py build`
+- Check the wire list against the spec, the KiCad netlist, ERC and the guide: `uv run tools/wiring.py check`
 <!-- Fill in as each piece lands. -->
 - Build the CAD generator: `dotnet build cad/SwBuild`
 - Validate the design rules in `cad/params.json` (SolidWorks not needed): `dotnet run --project cad/SwBuild -- check`

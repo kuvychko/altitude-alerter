@@ -100,7 +100,7 @@ Use estimated_ft = H(filtered_p_581) + trim_ft. The paired displacements serve o
 | [BMP280 breakout](https://www.amazon.com/dp/B0FDWN2LVS) | I²C1, monitor | Identify one board from the six, verify chip ID 0x58 and compensation coefficients, label it for repeatability |
 | [DIANN ILI9341](https://www.amazon.com/dp/B0H2YL6YLW) | SPI, landscape 320 × 240, no touch | Check header, supply path, logic levels, LED current limiting, rotation and inversion |
 | Two Bourns PEC11R-4220F-S0024 | Six GPIO inputs total | Check switch pinout, count one event per detent and test rotation during presses |
-| [5 V passive piezo module](https://www.amazon.com/dp/B0DHGP95K4) | Dedicated PWM output, separate from SPI clock | Verify pinout, trigger polarity, current and 3.3 V input compatibility before connection |
+| [5 V passive piezo module](https://www.amazon.com/dp/B0DHGP95K4), pads VCC / I/O / GND | Dedicated PWM output, separate from SPI clock. Powered from 3.3 V by default | Verify trigger polarity, idle level, current and loudness at 3.3 V before connection |
 
 If the Gravity board is SEN0665, begin with the [DFRobot I²C example](https://wiki.dfrobot.com/sen0665/docs/23432) and its BMP58X and RTU dependencies. Check the [module register map](https://wiki.dfrobot.com/sen0665/docs/23438) for firmware and identity. Probe 0x47 and 0x46. Verify RP2040 compatibility early. The [Bosch BMP280](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf) uses 0x76 or 0x77. Separate buses simplify fault injection and recovery. A shared bus is feasible if the board is pin constrained.
 
@@ -119,12 +119,16 @@ Each group sits on the board edge that faces its module in the enclosure, so the
 | TFT, SPI1 | GP10 SCK, GP11 MOSI, GP12 MISO, GP13 CS, GP9 DC | GP9–GP13 edge, toward the TFT |
 | TFT control | GP14 RESET, GP15 LED (PWM-capable for dimming) | power edge |
 | Left encoder | GP26 A, GP27 B, GP28 switch | power edge, toward the left encoder |
-| Power | 5V (TFT and piezo supply, if their inputs need it), 3V3, GND | power edge |
+| Power | 5V (TFT only), 3V3 (sensors and piezo), GND | power edge |
 | Spare | GP8, GP29 | |
 
-The encoder common (C) and one switch pin go to GND at the encoder, so each encoder needs four wires. Use internal pull-ups for encoder and switch inputs, and verify that the I²C pull-ups on both sensor boards go to 3.3 V.
+GP15 may drive the TFT LED pin only if the module has its own backlight transistor. Measure the LED pin current first; above 8 mA, connect LED to 3V3 instead and leave GP15 unused. With VCC at 5 V, the TFT's 3.3 V bypass jumper (J1 on the common board design) must be open.
 
-Wiring is point-to-point silicone wire, coiled loosely inside the case without anchors. The BMP581 connects through its Gravity PH2.0 cable, so it can be unplugged. The BMP280 is soldered directly and has a short slack loop so the lid can be opened.
+The encoder common (C) and one switch pin go to GND at the encoder, so each encoder needs four wires. Use internal pull-ups for encoder and switch inputs, and verify that the I²C pull-ups on both sensor boards go to 3.3 V. The Gravity BMP581 pulls its I²C lines up to its own supply input, so never power it from 5 V.
+
+Wire colors: red is 3.3 V, white is 5 V, black is GND, and blue, yellow and green are signals. The RP2040-Zero has one GND pad and one 3V3 pad, so each gets a single pigtail to insulated, soldered splices (two for GND, one for 3V3). The wire list, schematic and solder order are in [wiring.md](wiring.md).
+
+Wiring is point-to-point 26 AWG silicone wire, coiled loosely inside the case without anchors. The BMP581 connects through its Gravity PH2.0 cable, so it can be unplugged. The BMP280 is soldered directly and has a short slack loop so the lid can be opened.
 
 ## Firmware boundaries
 
@@ -146,7 +150,7 @@ Suggested repository layout uses `firmware/` for device code, `core/` for portab
 
 ## Sound and fault behavior
 
-Use one of the available 5 V passive buzzer modules. Inspect the driver circuit before assigning GPIO. Supply the module from a verified 5 V source with common ground. Check for pull-ups to 5 V on the signal input. Use a suitable transistor buffer or level translator if required. Keep the buzzer inactive during reset. No connection to headset or intercom.
+Use one of the available 5 V passive buzzer modules. Inspect the driver circuit before assigning GPIO. Supply the module from 3.3 V by default: many of these modules switch on a low input through a PNP transistor, which a 3.3 V GPIO cannot turn off when the module runs from 5 V, and which can put more than 3.3 V on the GPIO. Use 5 V only if the driver is confirmed to be a low-side NPN and the signal input never rises above 3.3 V, or behind a suitable transistor buffer. Keep the buzzer inactive during reset. No connection to headset or intercom.
 
 Start with two 150 ms tones separated by 100 ms for approach, one 150 ms tone for arrival and alternating 200 ms on/off pulses at 1,320 Hz for deviation. Verify pitch, output and audibility on the actual module. Compare against representative background sound and headset attenuation in a simulator. A PWM waveform alone gives no evidence that the user can hear it. Include a bench output test independent of the pressure sensors.
 

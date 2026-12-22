@@ -13,9 +13,10 @@ consistency monitor, two rotary encoders and USB power.
 
 ## Status
 
-Early design. Nothing here is built or tested yet.
+Early design. The enclosure is printed; the electronics are not wired or tested yet.
 
 - [Architecture and design notes](docs/altitude-alerter.md): the working spec
+- [Wiring guide](docs/wiring.md) and [schematic](wiring/schematic.pdf): wire colors, solder order and electrical checks
 - Enclosure: scripted SolidWorks model, in progress under [`cad/`](cad/)
 
 ## Repository layout
@@ -24,9 +25,10 @@ Early design. Nothing here is built or tested yet.
 | --- | --- |
 | `docs/` | Design notes, measurements and bench results |
 | `cad/` | Enclosure generator and exported STEP/3MF |
+| `wiring/` | Wire list, generated KiCad schematic and pad picture |
 | `core/` | Portable C++ measurement and alert logic (planned) |
 | `firmware/` | RP2040 device code (planned) |
-| `tools/` | Python capture and analysis tools (planned) |
+| `tools/` | Wiring generator; Python capture and analysis tools (planned) |
 | `tests/traces/` | Synthetic input traces (planned) |
 
 ## License

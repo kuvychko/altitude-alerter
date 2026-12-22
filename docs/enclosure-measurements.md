@@ -39,8 +39,8 @@ Values from the Bourns datasheet (rev. 04/26), drawing "PEC11R-4xxxF-Sxxxx". Tol
 | Body W × H (front view, looking at the shaft) | 12.5 × 13.4 | |
 | Body depth behind the mounting surface | 6.5 | |
 | Terminals: length beyond the body back | 3.7 | |
-| A / C / B pins: 3 at 5.0 pitch, offset below the shaft axis | 7.5 | |
-| Switch pins 1 / 2: 2 at 5.0 pitch, offset above the shaft axis | 7.0 | |
+| A / C / B pins: A to B 5.0, C midway, offset below the shaft axis | 7.5 | |
+| Switch pins 1 / 2: 5.0 apart, offset above the shaft axis | 7.0 | |
 | Mounting tabs: 2, spaced 13.2 apart, 2.6 × 1.8 slots | 13.2 | |
 | Bushing thread M7 × 0.75, length LB from the mounting surface | 7.0 | |
 | Shaft Ø, length L from the mounting surface | 6.0 / 20 | |

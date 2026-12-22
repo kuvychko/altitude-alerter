@@ -10,6 +10,13 @@ obj/
 cad/out/scratch/
 cad/out/sldprt/
 
+# KiCad local state
+*.kicad_prl
+*-backups/
+fp-info-cache
+~*.lck
+_autosave-*
+
 # Python
 .venv/
 __pycache__/
